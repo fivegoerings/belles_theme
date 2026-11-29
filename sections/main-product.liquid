@@ -838,6 +838,30 @@
     <script type="application/ld+json">
       {{ product | structured_data }}
     </script>
+
+    {%- comment -%}
+      Shopify's structured_data filter puts the description on the ProductGroup
+      only, leaving each variant Product without one, which Search Console's
+      Merchant listings report flags as "Missing field description". This
+      supplementary block repeats the description per variant under the same
+      @id Shopify emits, so the two merge into one entity.
+    {%- endcomment -%}
+    {%- if product.description != blank -%}
+      <script type="application/ld+json">
+        {
+          "@context": "http://schema.org",
+          "@graph": [
+            {%- for variant in product.variants -%}
+              {
+                "@type": "Product",
+                "@id": {{ shop.url | append: variant.url | json }},
+                "description": {{ product.description | strip_html | json }}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
   </div>
 </product-info>
 
