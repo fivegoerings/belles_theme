@@ -14,7 +14,7 @@
         "cta_description": "Book a meetup and I will bring the demo paddles.",
         "cta_heading": "Ready to Try a Paddle?",
         "schedule_button_text": "Book a Demo Meetup",
-        "schedule_link": "https://calendly.com/bellesperformancetennis-sales/racquet-pick-up-clone?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=pickleball&utm_content=pickleball_bottom"
+        "schedule_link": "https://cal.com/bellesperformancetennis/demo-racquet-pick-up?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=pickleball&utm_content=pickleball_bottom"
       },
       "type": "cta-inline"
     },
@@ -120,7 +120,7 @@
       "settings": {
         "city_name": "Pickleball in the Kansas City Northland",
         "cta_text": "Book a Demo Meetup",
-        "cta_url": "https://calendly.com/bellesperformancetennis-sales/racquet-pick-up-clone?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=pickleball&utm_content=pickleball_hero",
+        "cta_url": "https://cal.com/bellesperformancetennis/demo-racquet-pick-up?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=pickleball&utm_content=pickleball_hero",
         "eyebrow": "Now at Belle's",
         "headline": "Pickleball Paddles, Grips and Balls",
         "hero_image_alt": "",

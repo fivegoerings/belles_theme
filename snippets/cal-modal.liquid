@@ -1,19 +1,19 @@
 {% comment %}
-  Calendly Modal Popup
-  Usage: Add data-calendly-modal="true" to any button/link
-  Or use any link with href containing calendly.com (auto-converted)
+  Cal.com Booking Modal
+  Usage: Add data-cal-modal="true" to any button/link
+  Or use any link with href containing cal.com/bellesperformancetennis (auto-converted)
 {% endcomment %}
 
 {%- comment -%}
-  Calendly preconnects are added by the script below on desktop only. They
+  Cal.com preconnects are added by the script below on desktop only. They
   used to be static <link> tags here, which made every phone open two TLS
-  connections it never uses (touch layouts navigate to Calendly instead of
+  connections it never uses (touch layouts navigate to Cal.com instead of
   loading the embed) and pushed the homepage past PSI's 4-preconnect
-  warning. theme.liquid keeps a cheap dns-prefetch for calendly.com, which
+  warning. theme.liquid keeps a cheap dns-prefetch for cal.com, which
   still helps the mobile navigation.
 {%- endcomment -%}
 <style>
-  .calendly-modal-overlay {
+  .cal-modal-overlay {
     display: none;
     position: fixed;
     top: 0;
@@ -25,13 +25,13 @@
     animation: fadeIn 0.15s ease;
   }
 
-  .calendly-modal-overlay.active {
+  .cal-modal-overlay.active {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .calendly-modal-container {
+  .cal-modal-container {
     position: relative;
     width: 90%;
     max-width: 1000px;
@@ -44,7 +44,7 @@
     animation: slideUp 0.15s ease;
   }
 
-  .calendly-modal-close {
+  .cal-modal-close {
     position: absolute;
     top: 16px;
     right: 16px;
@@ -62,24 +62,24 @@
     transition: all 0.2s ease;
   }
 
-  .calendly-modal-close:hover {
+  .cal-modal-close:hover {
     background: #f5f5f5;
     transform: scale(1.1);
   }
 
-  .calendly-modal-close svg {
+  .cal-modal-close svg {
     width: 20px;
     height: 20px;
     fill: #333;
   }
 
-  .calendly-modal-iframe {
+  .cal-modal-iframe {
     width: 100%;
     height: 100%;
     border: none;
   }
 
-  .calendly-modal-loading {
+  .cal-modal-loading {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -87,7 +87,7 @@
     text-align: center;
   }
 
-  .calendly-modal-spinner {
+  .cal-modal-spinner {
     width: 50px;
     height: 50px;
     border: 4px solid #f3f3f3;
@@ -119,13 +119,13 @@
   }
 
   @media (max-width: 768px) {
-    .calendly-modal-container {
+    .cal-modal-container {
       width: 95%;
       height: 95vh;
       border-radius: 12px;
     }
 
-    .calendly-modal-close {
+    .cal-modal-close {
       top: 12px;
       right: 12px;
       width: 36px;
@@ -134,26 +134,26 @@
   }
 
   /* Hide body scroll when modal is open */
-  body.calendly-modal-open {
+  body.cal-modal-open {
     overflow: hidden;
   }
 </style>
 
 <!-- Modal HTML -->
-<div class="calendly-modal-overlay" id="calendlyModal">
-  <div class="calendly-modal-container">
-    <button class="calendly-modal-close" id="calendlyCloseBtn" aria-label="Close scheduling modal">
+<div class="cal-modal-overlay" id="calModal">
+  <div class="cal-modal-container">
+    <button class="cal-modal-close" id="calCloseBtn" aria-label="Close scheduling modal">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
       </svg>
     </button>
-    <div class="calendly-modal-loading" id="calendlyLoading">
-      <div class="calendly-modal-spinner"></div>
+    <div class="cal-modal-loading" id="calLoading">
+      <div class="cal-modal-spinner"></div>
       <p style="color: #666; font-size: 14px;">Loading scheduling...</p>
     </div>
     <iframe
-      class="calendly-modal-iframe"
-      id="calendlyIframe"
+      class="cal-modal-iframe"
+      id="calIframe"
       frameborder="0"
       allow="geolocation; microphone; camera"
     ></iframe>
@@ -162,21 +162,20 @@
 
 <script>
   (function () {
-    const DEFAULT_CALENDLY_URL =
-      'https://calendly.com/bellesperformancetennis-sales/racquet_service';
-    const EMBED_PARAMS = '?embed_domain=www.bellesperformancetennis.com&embed_type=Inline';
+    const DEFAULT_CAL_URL =
+      'https://cal.com/bellesperformancetennis/racquet-service';
+    const EMBED_PARAMS = '?embed=true';
 
     /*
       Touch layouts skip the modal entirely and navigate straight to
-      Calendly. Decided 2026-09-08 by the site owner, who set the priority
+      Cal.com. Decided 2026-09-08 by the site owner, who set the priority
       explicitly: the scheduler has to be the fastest thing on the site,
       even at a cost to PageSpeed.
 
       Why direct navigation is faster than any preload we could write: the
-      modal loads Calendly's EMBED bundle (~2.5MB) into an iframe on top of
-      an already-loaded page. Navigating hits Calendly's own standalone
-      booking page, which is far smaller and is the thing Calendly actually
-      optimizes. There is no preload strategy that beats not loading it.
+      modal loads the booking provider's embed bundle into an iframe on top
+      of an already-loaded page. Navigating hits Cal.com's own standalone
+      booking page, which is far smaller. There is no preload strategy that beats not loading it.
 
       This targets the measured problem. Over Aug 11 - Sep 7 2026, GA4 shows
       22 users reaching the Calendly page, 5 picking a day, 4 booking. Once
@@ -202,10 +201,10 @@
       }
     })();
 
-    // Desktop only: warm the connections the embed iframe will use. See the
+    // Desktop only: warm the connection the embed iframe will use. See the
     // comment above the <style> block for why these are not static tags.
     if (!IS_TOUCH_LAYOUT) {
-      ['https://calendly.com', 'https://assets.calendly.com'].forEach(function (origin) {
+      ['https://cal.com'].forEach(function (origin) {
         var link = document.createElement('link');
         link.rel = 'preconnect';
         link.href = origin;
@@ -214,12 +213,12 @@
       });
     }
 
-    const modal = document.getElementById('calendlyModal');
-    const iframe = document.getElementById('calendlyIframe');
-    const loading = document.getElementById('calendlyLoading');
-    const closeBtn = document.getElementById('calendlyCloseBtn');
+    const modal = document.getElementById('calModal');
+    const iframe = document.getElementById('calIframe');
+    const loading = document.getElementById('calLoading');
+    const closeBtn = document.getElementById('calCloseBtn');
 
-    let currentCalendlyUrl = '';
+    let currentCalUrl = '';
 
     // Function to hide loading and show iframe
     function showIframe() {
@@ -227,14 +226,14 @@
       if (iframe) iframe.style.display = 'block';
     }
 
-    // Build the embed URL from a Calendly link
+    // Build the embed URL from a Cal.com link
     function buildEmbedUrl(href) {
-      if (href && href.indexOf('calendly.com') !== -1) {
+      if (href && href.indexOf('cal.com') !== -1) {
         // Strip any existing query params and add embed params
         var base = href.split('?')[0];
         return base + EMBED_PARAMS;
       }
-      return DEFAULT_CALENDLY_URL + EMBED_PARAMS;
+      return DEFAULT_CAL_URL + EMBED_PARAMS;
     }
 
     var isPreloaded = false;
@@ -244,35 +243,30 @@
     /*
       Guards against double counting the conversion.
 
-      Calendly posts calendly.event_scheduled from inside its iframe, and it
-      does not guarantee posting it exactly once. Verified live on
-      2026-09-07: a single completed booking produced TWO
-      calendly_event_scheduled events in GA4. The theme only attaches one
-      message listener and the snippet is rendered once, so the duplicate
-      came from Calendly, not from us.
-
-      One modal session can only produce one booking, so the conversion is
-      emitted at most once per open. Reset in openModal.
+      Cal.com posts a bookingSuccessfulV2 message from inside its iframe
+      when a booking completes. One modal session can only produce one
+      booking, so the conversion is emitted at most once per open even if
+      the message ever arrives twice. Reset in openModal.
     */
     var scheduledTracked = false;
 
     /*
       Booking analytics.
 
-      GA4 (G-SKJK8YPREK) used to reach these events via a Shopify Customer
-      Events custom pixel subscribed to Shopify.analytics.publish. That pixel
-      was removed 2026-09 because it duplicated measurement, so
-      calendly_modal_open/calendly_event_scheduled no longer reach GA4 by any
-      path. The GA4 conversion of record is invitee_meeting_scheduled from
-      Calendly's own native GA4 integration, which is unaffected by any of
-      this and needs no theme code.
+      The gtag in theme.liquid is configured for Google Ads
+      (AW-18363133778) only, never GA4. The cal_modal_open and
+      cal_event_scheduled pushes below still reach GA4 the same way the
+      old calendly_* events did: gtag('event') with no send_to goes to
+      every Google tag on the page, including the GA4 tag Shopify's
+      Google channel installs, and the events were observed in GA4 with
+      booking_source attached. The actual Ads conversion fires explicitly,
+      separately, at the bookingSuccessfulV2 handler below.
 
-      window.gtag DOES now exist in page context (added in theme.liquid), but
-      only configured for Google Ads (AW-18363133778), not GA4 - do not treat
-      its presence here as GA4 coverage. The gtag/dataLayer pushes below are
-      harmless for Ads (unrecognized event names are ignored) and kept as a
-      generic hook; the actual Ads conversion fires explicitly, separately,
-      at the calendly.event_scheduled handler below.
+      Cal.com's own Google Analytics app only adds pageview tracking to
+      its hosted booking pages and does not fire a booking event, so for
+      the desktop modal path this listener is the booking record. The
+      touch path navigates to cal.com, where no listener can run; that is
+      the same limitation the Calendly setup had.
 
       Shopify.analytics.publish is still called too, harmlessly, in case a
       pixel is ever reconnected.
@@ -286,7 +280,7 @@
       }
     }
 
-    function trackCalendly(eventName, params) {
+    function trackCal(eventName, params) {
       var payload = params || {};
       try {
         if (window.Shopify && window.Shopify.analytics &&
@@ -310,14 +304,14 @@
       } catch (err) { /* no-op */ }
     }
 
-    // Preload the default Calendly URL in the background. Two triggers now:
+    // Preload the default Cal.com URL in the background. Two triggers now:
     // first sign of intent (hover/focus on a trigger), and on desktop also
     // once the page has finished painting, see schedulePreload below.
-    function preloadCalendly() {
+    function preloadCal() {
       if (isPreloaded || !iframe || IS_TOUCH_LAYOUT) return;
       isPreloaded = true;
-      iframe.src = DEFAULT_CALENDLY_URL + EMBED_PARAMS;
-      currentCalendlyUrl = DEFAULT_CALENDLY_URL + EMBED_PARAMS;
+      iframe.src = DEFAULT_CAL_URL + EMBED_PARAMS;
+      currentCalUrl = DEFAULT_CAL_URL + EMBED_PARAMS;
       iframe.addEventListener('load', function() {
         if (loading) loading.style.display = 'none';
         if (iframe) iframe.style.display = 'block';
@@ -328,7 +322,7 @@
       Desktop-only warm-up after the page has finished painting.
 
       READ THIS BEFORE REVERTING. CLAUDE.md carries a rule against any
-      page-load-triggered Calendly preload, because two previous attempts
+      page-load-triggered booking preload, because two previous attempts
       regressed PageSpeed and were reverted (0c51e5c on DOMContentLoaded,
       23efcce on a 1.5s timer plus requestIdleCallback). That rule was
       written when PageSpeed was the thing being optimized. On 2026-09-08
@@ -340,10 +334,10 @@
       Two things keep the cost contained:
 
       1. Desktop only. Mobile never reaches here because IS_TOUCH_LAYOUT
-         short-circuits preloadCalendly, so the mobile PageSpeed run, which
+         short-circuits preloadCal, so the mobile PageSpeed run, which
          is the one that scores badly and throttles hardest, is untouched.
       2. Hooked to the load event, not a timer. load fires after the hero
-         background image has been fetched, so the Calendly bundle is never
+         background image has been fetched, so the booking bundle is never
          competing with the LCP element for bandwidth. The two rAFs push it
          past the paint that follows. A timer could not make that promise,
          which is part of why 23efcce failed.
@@ -356,7 +350,7 @@
       if (IS_TOUCH_LAYOUT) return;
       function start() {
         requestAnimationFrame(function () {
-          requestAnimationFrame(preloadCalendly);
+          requestAnimationFrame(preloadCal);
         });
       }
       if (document.readyState === 'complete') {
@@ -388,26 +382,26 @@
         }, 3000);
       }
 
-      // Get the Calendly URL from the clicked element's original href
-      var targetUrl = DEFAULT_CALENDLY_URL;
-      if (e && e.currentTarget && e.currentTarget.dataset.calendlyUrl) {
-        targetUrl = e.currentTarget.dataset.calendlyUrl;
+      // Get the Cal.com URL from the clicked element's original href
+      var targetUrl = DEFAULT_CAL_URL;
+      if (e && e.currentTarget && e.currentTarget.dataset.calUrl) {
+        targetUrl = e.currentTarget.dataset.calUrl;
       }
       var embedUrl = buildEmbedUrl(targetUrl);
 
       lastSource = readUtmContent(targetUrl);
       scheduledTracked = false;
-      trackCalendly('calendly_modal_open', {
+      trackCal('cal_modal_open', {
         booking_source: lastSource,
         page_path: window.location.pathname
       });
 
       modal.classList.add('active');
-      document.body.classList.add('calendly-modal-open');
+      document.body.classList.add('cal-modal-open');
 
       if (iframe) {
         // If we already preloaded this URL, show immediately
-        if (currentCalendlyUrl === embedUrl && isPreloaded) {
+        if (currentCalUrl === embedUrl && isPreloaded) {
           if (loading) loading.style.display = 'none';
           iframe.style.display = 'block';
         } else {
@@ -415,7 +409,7 @@
           if (loading) loading.style.display = 'block';
           iframe.style.display = 'none';
           iframe.src = embedUrl;
-          currentCalendlyUrl = embedUrl;
+          currentCalUrl = embedUrl;
           iframe.addEventListener('load', showIframe, { once: true });
           setTimeout(showIframe, 3000);
         }
@@ -426,7 +420,7 @@
     function closeModal() {
       if (!modal) return;
       modal.classList.remove('active');
-      document.body.classList.remove('calendly-modal-open');
+      document.body.classList.remove('cal-modal-open');
       isOpen = false;
     }
 
@@ -451,27 +445,27 @@
       }
     });
 
-    // Listen for Calendly events
-    // Listen for Calendly events
+    // Listen for Cal.com events from inside the iframe. Cal.com posts
+    // { originator: 'CAL', type: 'bookingSuccessfulV2', data: {...} } to
+    // the parent window when a booking completes.
     window.addEventListener('message', function (e) {
-      if (e.data && e.data.event && typeof e.data.event === 'string' && e.data.event.indexOf('calendly') === 0) {
-        if (e.data.event === 'calendly.page_height' || e.data.event === 'calendly.event_type_viewed') {
+      if ((e.origin === 'https://cal.com' || e.origin === 'https://app.cal.com') &&
+          e.data && e.data.originator === 'CAL' && typeof e.data.type === 'string') {
+        if (e.data.type === 'linkReady' || e.data.type === '__iframeReady') {
           showIframe();
         }
-        if (e.data.event === 'calendly.event_scheduled') {
-          // The actual conversion, not just intent. Calendly posts this
-          // from inside the iframe once a booking is confirmed, but it can
-          // post it more than once, so this is emitted at most once per
-          // modal open. See the scheduledTracked comment above.
+        if (e.data.type === 'bookingSuccessfulV2') {
+          // The actual conversion, not just intent. Emitted at most once
+          // per modal open; see the scheduledTracked comment above.
           if (!scheduledTracked) {
             scheduledTracked = true;
-            trackCalendly('calendly_event_scheduled', {
+            trackCal('cal_event_scheduled', {
               booking_source: lastSource,
               page_path: window.location.pathname
             });
             // Google Ads conversion: "Book appointment"
             // (AW-18363133778/2ZJiCKiw3fIcENLenLRE). Fired here, not via
-            // trackCalendly, because this needs the Ads-specific
+            // trackCal, because this needs the Ads-specific
             // event name/params shape, not the generic payload.
             try {
               if (typeof window.gtag === 'function') {
@@ -490,106 +484,105 @@
 
     /*
       Touch-layout click handler. No modal, no preventDefault on anchors:
-      the browser follows href to Calendly, which is the whole point.
+      the browser follows href to Cal.com, which is the whole point.
 
-      Still publishes calendly_modal_open, deliberately keeping the same
+      Still publishes cal_modal_open, deliberately keeping the same
       event name as the desktop modal so the GA4 metric stays continuous
       across this change. It now means "clicked to book" on both paths
       rather than literally "a modal opened".
 
       That publish is best effort. Navigation can cut it off, so some taps
-      will not be recorded. Acceptable, because the conversion of record is
-      invitee_meeting_scheduled, which Calendly fires from its own page and
-      which is unaffected by any of this. Booking source attribution also
-      survives, since the UTM params ride along in the URL we navigate to.
+      will not be recorded. Booking source attribution survives, since
+      the UTM params ride along in the URL we navigate to, and Cal.com
+      records them on the booking.
     */
     function handleDirectBooking(e) {
       var trigger = e && e.currentTarget;
       if (!trigger) return;
 
-      var targetUrl = (trigger.dataset && trigger.dataset.calendlyUrl) || DEFAULT_CALENDLY_URL;
+      var targetUrl = (trigger.dataset && trigger.dataset.calUrl) || DEFAULT_CAL_URL;
 
-      trackCalendly('calendly_modal_open', {
+      trackCal('cal_modal_open', {
         booking_source: readUtmContent(targetUrl),
         page_path: window.location.pathname
       });
 
       // Anchors navigate themselves via href. Anything else (a button with
-      // data-calendly-modal) has no href to follow and needs a push.
+      // data-cal-modal) has no href to follow and needs a push.
       if (trigger.tagName !== 'A') {
         e.preventDefault();
         window.location.href = targetUrl;
       }
     }
 
-    // Function to attach click handlers to calendly triggers
-    function attachCalendlyTriggers() {
-      // Find all links that either have the data attribute OR contain calendly.com in href
-      const triggers = document.querySelectorAll('[data-calendly-modal="true"], a[href*="calendly.com"]');
+    // Function to attach click handlers to booking triggers
+    function attachCalTriggers() {
+      // Find all links that either have the data attribute OR contain cal.com/bellesperformancetennis in href
+      const triggers = document.querySelectorAll('[data-cal-modal="true"], a[href*="cal.com/bellesperformancetennis"]');
 
       triggers.forEach(function (trigger) {
         // Skip if already processed
-        if (trigger.dataset.calendlyProcessed) return;
+        if (trigger.dataset.calProcessed) return;
 
         // Mark as processed
-        trigger.dataset.calendlyProcessed = 'true';
+        trigger.dataset.calProcessed = 'true';
 
-        // Preserve the original Calendly URL before overwriting href. An
-        // explicit data-calendly-url wins: the hero buttons carry their UTM
+        // Preserve the original Cal.com URL before overwriting href. An
+        // explicit data-cal-url wins: the hero buttons carry their UTM
         // params only there, and copying the bare href over it silently
-        // dropped their attribution (booking_source "unknown", no UTMs in
-        // Calendly) until 2026-10-04.
-        if (!trigger.dataset.calendlyUrl && trigger.tagName === 'A' && trigger.getAttribute('href') && trigger.getAttribute('href').indexOf('calendly.com') !== -1) {
-          trigger.dataset.calendlyUrl = trigger.getAttribute('href');
+        // dropped their attribution (booking_source "unknown") until
+        // 2026-10-04.
+        if (!trigger.dataset.calUrl && trigger.tagName === 'A' && trigger.getAttribute('href') && trigger.getAttribute('href').indexOf('cal.com') !== -1) {
+          trigger.dataset.calUrl = trigger.getAttribute('href');
         }
 
         if (IS_TOUCH_LAYOUT) {
           /*
             Navigation is the entire mechanism here, so href has to be a real
-            Calendly URL or the button does nothing. Two triggers rely on the
+            Cal.com URL or the button does nothing. Two triggers rely on the
             fallback: the else branch in belle-city-hero.liquid, which ships
             href="#" by design, and any button-tag trigger, which never had an
             href at all. Both get the default booking URL.
           */
           if (trigger.tagName === 'A') {
-            trigger.setAttribute('href', trigger.dataset.calendlyUrl || DEFAULT_CALENDLY_URL);
+            trigger.setAttribute('href', trigger.dataset.calUrl || DEFAULT_CAL_URL);
           }
           trigger.addEventListener('click', handleDirectBooking);
           return;
         }
 
         // Hover/focus preload, so by the time the user actually clicks,
-        // Calendly is already warm. touchstart is gone from this branch on
+        // Cal.com is already warm. touchstart is gone from this branch on
         // purpose: a coarse pointer is a touch layout and never gets here.
-        trigger.addEventListener('pointerenter', preloadCalendly, { once: true });
-        trigger.addEventListener('focus', preloadCalendly, { once: true });
+        trigger.addEventListener('pointerenter', preloadCal, { once: true });
+        trigger.addEventListener('focus', preloadCal, { once: true });
 
         // Remove existing click handlers and add our handler
         trigger.addEventListener('click', openModal);
 
-        // Restore the real Calendly URL onto href so the link still works
+        // Restore the real Cal.com URL onto href so the link still works
         // if scripting is unavailable. Guarded: a trigger with no
-        // dataset.calendlyUrl (a button whose href was never a calendly.com
+        // dataset.calUrl (a button whose href was never a cal.com
         // link) used to get the literal string "undefined" written into
         // href, turning it into a 404 instead of leaving it alone.
-        if (trigger.tagName === 'A' && trigger.dataset.calendlyUrl) {
-          trigger.setAttribute('href', trigger.dataset.calendlyUrl);
+        if (trigger.tagName === 'A' && trigger.dataset.calUrl) {
+          trigger.setAttribute('href', trigger.dataset.calUrl);
         }
       });
     }
 
     // Run when DOM is ready
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', attachCalendlyTriggers);
+      document.addEventListener('DOMContentLoaded', attachCalTriggers);
     } else {
-      attachCalendlyTriggers();
+      attachCalTriggers();
     }
 
     // Desktop warm-up, no-ops on touch layouts. See schedulePreload.
     schedulePreload();
 
     // Also run after a short delay to catch any dynamically added elements
-    setTimeout(attachCalendlyTriggers, 500);
+    setTimeout(attachCalTriggers, 500);
 
     // And observe for new elements being added to the DOM
     if (typeof MutationObserver !== 'undefined') {
@@ -601,7 +594,7 @@
           }
         });
         if (shouldReattach) {
-          attachCalendlyTriggers();
+          attachCalTriggers();
         }
       });
 

@@ -179,18 +179,18 @@
     {% endif %}
 
     {%- comment -%}
-      The Calendly URL goes in href, not only in data-calendly-url.
+      The booking URL goes in href, not only in data-cal-url.
 
       This was href="#" until 2026-09-07, which made it the one CTA on the
-      page with no fallback: every other Calendly button here carries the
+      page with no fallback: every other booking button here carries the
       real URL in href, so they still work if the modal script fails to
       load. This one did nothing.
 
-      href is also the pattern snippets/calendly-modal.liquid expects. It
-      looks for "calendly.com" in href, copies it to dataset.calendlyUrl,
+      href is also the pattern snippets/cal-modal.liquid expects. It
+      looks for "cal.com/bellesperformancetennis" in href, copies it to dataset.calUrl,
       and then rewrites href from that dataset value.
 
-      Keep the URL in href. data-calendly-url is left in place because the
+      Keep the URL in href. data-cal-url is left in place because the
       modal reads it directly when deciding which event to open.
 
       The else branch below is the documented "no cta_url, use the default
@@ -199,11 +199,11 @@
       it does not currently render anywhere.
     {%- endcomment -%}
     {% if section.settings.cta_url != blank %}
-      <a href="{{ section.settings.cta_url }}" data-calendly-modal="true" data-calendly-url="{{ section.settings.cta_url }}" class="belle-hero-cta">
+      <a href="{{ section.settings.cta_url }}" data-cal-modal="true" data-cal-url="{{ section.settings.cta_url }}" class="belle-hero-cta">
         📅 {{ section.settings.cta_text | default: "Book Your Appointment" }}
       </a>
     {% else %}
-      <a href="#" data-calendly-modal="true" class="belle-hero-cta">
+      <a href="#" data-cal-modal="true" class="belle-hero-cta">
         📅 {{ section.settings.cta_text | default: "Book Your Appointment" }}
       </a>
     {% endif %}
@@ -278,7 +278,7 @@
       "type": "text",
       "id": "cta_url",
       "label": "Button URL",
-      "info": "Optional. Paste the full Calendly URL (with UTM params) to override the default booking modal."
+      "info": "Optional. Paste the full Cal.com URL (with UTM params) to override the default booking modal."
     },
     {
       "type": "header",

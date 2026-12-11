@@ -173,11 +173,11 @@
     {% endif %}
 
     {% if section.settings.cta_url != blank %}
-      <a href="#" data-calendly-modal="true" data-calendly-url="{{ section.settings.cta_url }}" class="belle-hero-cta">
+      <a href="#" data-cal-modal="true" data-cal-url="{{ section.settings.cta_url }}" class="belle-hero-cta">
         📅 {{ section.settings.cta_text | default: "Book Your Appointment" }}
       </a>
     {% else %}
-      <a href="#" data-calendly-modal="true" class="belle-hero-cta">
+      <a href="#" data-cal-modal="true" class="belle-hero-cta">
         📅 {{ section.settings.cta_text | default: "Book Your Appointment" }}
       </a>
     {% endif %}
@@ -252,7 +252,7 @@
       "type": "text",
       "id": "cta_url",
       "label": "Button URL",
-      "info": "Optional. Paste the full Calendly URL (with UTM params) to override the default booking modal."
+      "info": "Optional. Paste the full Cal.com URL (with UTM params) to override the default booking modal."
     },
     {
       "type": "header",

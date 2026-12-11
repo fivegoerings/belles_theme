@@ -48,7 +48,7 @@
     {% endif %}
 
     {% if section.settings.cta_text != blank %}
-      <a href="{{ section.settings.cta_url }}" data-calendly-modal="true" class="belle-locations-cta">
+      <a href="{{ section.settings.cta_url }}" data-cal-modal="true" class="belle-locations-cta">
         {{ section.settings.cta_text }}
       </a>
     {% endif %}
@@ -204,7 +204,7 @@
       "type": "text",
       "id": "cta_url",
       "label": "Button link",
-      "default": "https://calendly.com/bellesperformancetennis-sales/racquet_service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=locations&utm_content=homepage_locations"
+      "default": "https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=locations&utm_content=homepage_locations"
     }
   ],
   "blocks": [

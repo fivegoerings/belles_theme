@@ -265,13 +265,13 @@
                 assign is_calendly = false
                 assign lower_url = link.url | downcase
                 assign lower_title = link.title | downcase
-                if lower_url contains 'calendly' or lower_url contains 'schedule' or lower_title contains 'schedule' or lower_title contains 'book'
+                if lower_url contains 'calendly' or lower_url contains 'cal.com' or lower_url contains 'schedule' or lower_title contains 'schedule' or lower_title contains 'book'
                   assign is_calendly = true
                 endif
               -%}
               <li>
                 {%- if is_calendly -%}
-                  <a href="#" data-calendly-modal="true">{{ link.title }}</a>
+                  <a href="#" data-cal-modal="true">{{ link.title }}</a>
                 {%- else -%}
                   <a href="{{ link.url }}">{{ link.title }}</a>
                 {%- endif -%}
@@ -280,7 +280,7 @@
           {%- else -%}
             {%- comment -%} Fallback links if no menu is selected {%- endcomment -%}
             <li><a href="{{ routes.root_url }}">Home</a></li>
-            <li><a href="#" data-calendly-modal="true">Schedule</a></li>
+            <li><a href="#" data-cal-modal="true">Schedule</a></li>
             <li><a href="/pages/racquet-stringing-prices-kansas-city-northland">Pricing</a></li>
             {%- if section.settings.show_gallery_link -%}
               <li><a href="/pages/professional-tennis-stringing-gallery-kansas-city-northland">Our Work</a></li>
@@ -295,7 +295,7 @@
       <div class="belle-footer-column belle-footer-service-info">
         <h3>Service Info</h3>
         <p><strong>By Appointment Only</strong></p>
-         <a href="https://calendly.com/bellesperformancetennis-sales/racquet_service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=footer_serviceinfo" data-calendly-modal="true" class="belle-cta-link">Book Racquet Stringing</a>
+         <a href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=footer_serviceinfo" data-cal-modal="true" class="belle-cta-link">Book Racquet Stringing</a>
       </div>
 
       {%- comment -%} Column 4: Areas We Serve (collapsible) {%- endcomment -%}
@@ -392,7 +392,7 @@
     observer.observe(document.body, { childList: true, subtree: true });
   });
 </script>
-{% render 'calendly-modal' %}
+{% render 'cal-modal' %}
 
 {% schema %}
 {
