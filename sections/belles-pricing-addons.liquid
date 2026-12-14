@@ -92,6 +92,35 @@
     color: var(--bp-gold);
   }
 
+  /* BYO price list (owner request Dec 14, 2026: prices as a list first,
+     description after; replaces the inline prices and the range badge) */
+  .bp-byo-list {
+    list-style: none;
+    margin: 6px 0 8px;
+    padding: 0;
+    max-width: 430px;
+  }
+
+  .bp-byo-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--bp-muted);
+    padding: 3px 0;
+    border-bottom: 1px dashed var(--bp-border);
+  }
+
+  .bp-byo-list li:last-child {
+    border-bottom: none;
+  }
+
+  .bp-byo-list .bp-byo-price {
+    font-weight: 700;
+    color: var(--bp-green);
+    white-space: nowrap;
+  }
+
   /* CTA button — mid page */
   .bp-cta {
     display: block;
@@ -231,9 +260,14 @@
       <div class="bp-addon-card full-width highlight">
         <div>
           <p class="bp-addon-name">You provide the string</p>
-          <p class="bp-addon-desc">For a string I don't carry. This is the whole price for the job, not an extra charge on top. $25 for synthetic gut or multifilament, $30 for polyester, $35 for a hybrid, $40 for natural gut. Next day +$10, same day +$20. Full unopened set, inspected before I take the racquet. I don't install string that has been sitting for years.</p>
+          <ul class="bp-byo-list">
+            <li><span>Synthetic gut or multifilament</span><span class="bp-byo-price">$25</span></li>
+            <li><span>Polyester</span><span class="bp-byo-price">$30</span></li>
+            <li><span>Hybrid</span><span class="bp-byo-price">$35</span></li>
+            <li><span>Natural gut</span><span class="bp-byo-price">$40</span></li>
+          </ul>
+          <p class="bp-addon-desc">For a string I don't carry. This is the whole price for the job, not an extra charge on top. Next day +$10, same day +$20. Full unopened set, inspected before I take the racquet. I don't install string that has been sitting for years.</p>
         </div>
-        <span class="bp-addon-price">$25–$40</span>
       </div>
 
       <div class="bp-addon-card">
