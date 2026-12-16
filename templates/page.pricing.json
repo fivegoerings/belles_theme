@@ -246,7 +246,8 @@
           "type": "string_item",
           "settings": {
             "string_name": "Wilson NXT 16",
-            "string_description": "Multifilament"
+            "string_description": "Multifilament",
+            "image_url": "string-wilson-nxt.jpg"
           }
         },
         "string_item_s29": {
