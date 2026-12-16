@@ -38,7 +38,8 @@
           "type": "string_item",
           "settings": {
             "string_name": "Genesis Hexa Infinite 17",
-            "string_description": "Polyester — sample set"
+            "string_description": "Polyester — sample set",
+            "image_url": "string-genesis-hexa-infinite.jpg"
           }
         },
         "string_item_s03": {
@@ -53,14 +54,16 @@
           "type": "string_item",
           "settings": {
             "string_name": "Genesis NEW 17",
-            "string_description": "Polyester — sample set"
+            "string_description": "Polyester — sample set",
+            "image_url": "string-genesis-new.jpg"
           }
         },
         "string_item_s05": {
           "type": "string_item",
           "settings": {
             "string_name": "Genesis Trionic Fire 16",
-            "string_description": "Polyester — sample set"
+            "string_description": "Polyester — sample set",
+            "image_url": "string-genesis-trionic.jpg"
           }
         },
         "string_item_s06": {
@@ -91,7 +94,8 @@
           "type": "string_item",
           "settings": {
             "string_name": "Signum Pro Yellow Jacket 17L",
-            "string_description": "Polyester — sample set"
+            "string_description": "Polyester — sample set",
+            "image_url": "string-signum-yellow-jacket.jpg"
           }
         },
         "string_item_s10": {
