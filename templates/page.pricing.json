@@ -26,74 +26,258 @@
     "belle_shop_strings_bVhNcB": {
       "type": "belle-shop-strings",
       "blocks": {
-        "string_item_FrXndW": {
+        "string_item_s01": {
           "type": "string_item",
           "settings": {
-            "string_name": "Solinco Mach-10",
-            "string_description": ""
+            "string_name": "Genesis Black Magic 16",
+            "string_description": "Polyester"
           }
         },
-        "string_item_CBtFLL": {
+        "string_item_s02": {
           "type": "string_item",
           "settings": {
-            "string_name": "Wilson Synthetic Gut Power",
-            "string_description": ""
+            "string_name": "Genesis Hexa Infinite 17",
+            "string_description": "Polyester \u2014 sample set"
           }
         },
-        "string_item_AJQL4h": {
+        "string_item_s03": {
           "type": "string_item",
           "settings": {
-            "string_name": "Gosen OG Sheep Micro",
-            "string_description": ""
+            "string_name": "Genesis Hexonic 2.0 16L",
+            "string_description": "Polyester \u2014 sample set"
           }
         },
-        "string_item_QjJAiN": {
+        "string_item_s04": {
           "type": "string_item",
           "settings": {
-            "string_name": "Solinco Hyper-G Soft",
-            "string_description": ""
+            "string_name": "Genesis NEW 17",
+            "string_description": "Polyester \u2014 sample set"
           }
         },
-        "string_item_JrRa8W": {
+        "string_item_s05": {
           "type": "string_item",
           "settings": {
-            "string_name": "Solinco Tour Bite",
-            "string_description": ""
+            "string_name": "Genesis Trionic Fire 16",
+            "string_description": "Polyester \u2014 sample set"
           }
         },
-        "string_item_crRMpW": {
+        "string_item_s06": {
           "type": "string_item",
           "settings": {
-            "string_name": "Solinco Confidential",
-            "string_description": ""
+            "string_name": "Head Lynx 18",
+            "string_description": "Polyester"
           }
         },
-        "string_item_AbQLHE": {
+        "string_item_s07": {
           "type": "string_item",
           "settings": {
-            "string_name": "Solinco Vanquish",
-            "string_description": ""
+            "string_name": "Head Lynx Touch 17",
+            "string_description": "Polyester"
           }
         },
-        "string_item_kEertK": {
+        "string_item_s08": {
           "type": "string_item",
           "settings": {
-            "string_name": "Solinco Natural-X",
-            "string_description": ""
+            "string_name": "Signum Pro Firestorm 17",
+            "string_description": "Polyester \u2014 sample set"
+          }
+        },
+        "string_item_s09": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Signum Pro Yellow Jacket 17L",
+            "string_description": "Polyester \u2014 sample set"
+          }
+        },
+        "string_item_s10": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Confidential 16",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s11": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Confidential Soft 17",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s12": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Confidential S-Pink 18",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s13": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Hyper-G Soft 17",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s14": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Hyper-Mach BD",
+            "string_description": "Polyester hybrid"
+          }
+        },
+        "string_item_s15": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco MACH-10 17",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s16": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco MACH-10 18",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s17": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Outlast 16L",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s18": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Pro-Stacked 16",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s19": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Pro-Stacked 16 Neon Green",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s20": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Tour Bite 17",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s21": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Tour Bite Soft",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s22": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Tecnifibre Razor Code White 17",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s23": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Tecnifibre Razor Code White 18",
+            "string_description": "Polyester"
+          }
+        },
+        "string_item_s24": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Babolat Xcel 16",
+            "string_description": "Multifilament"
+          }
+        },
+        "string_item_s25": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco Vanquish 17",
+            "string_description": "Multifilament"
+          }
+        },
+        "string_item_s26": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco X-Natural 16",
+            "string_description": "Multifilament"
+          }
+        },
+        "string_item_s27": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Solinco X-Natural 17",
+            "string_description": "Multifilament"
+          }
+        },
+        "string_item_s28": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Wilson NXT 16",
+            "string_description": "Multifilament"
+          }
+        },
+        "string_item_s29": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Gosen OG-Sheep Micro 16 (Black)",
+            "string_description": "Synthetic gut"
+          }
+        },
+        "string_item_s30": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Gosen OG-Sheep Micro 16 (White)",
+            "string_description": "Synthetic gut"
+          }
+        },
+        "string_item_s31": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "Wilson Synthetic Gut Power 16",
+            "string_description": "Synthetic gut"
           }
         }
       },
       "block_order": [
-        "string_item_FrXndW",
-        "string_item_CBtFLL",
-        "string_item_AJQL4h",
-        "string_item_QjJAiN",
-        "string_item_JrRa8W",
-        "string_item_crRMpW",
-        "string_item_AbQLHE",
-        "string_item_kEertK"
+        "string_item_s01",
+        "string_item_s02",
+        "string_item_s03",
+        "string_item_s04",
+        "string_item_s05",
+        "string_item_s06",
+        "string_item_s07",
+        "string_item_s08",
+        "string_item_s09",
+        "string_item_s10",
+        "string_item_s11",
+        "string_item_s12",
+        "string_item_s13",
+        "string_item_s14",
+        "string_item_s15",
+        "string_item_s16",
+        "string_item_s17",
+        "string_item_s18",
+        "string_item_s19",
+        "string_item_s20",
+        "string_item_s21",
+        "string_item_s22",
+        "string_item_s23",
+        "string_item_s24",
+        "string_item_s25",
+        "string_item_s26",
+        "string_item_s27",
+        "string_item_s28",
+        "string_item_s29",
+        "string_item_s30",
+        "string_item_s31"
       ],
-      "disabled": true,
+      
       "name": "Shop Strings",
       "settings": {
         "card_title": "Strings We Have On Hand",
