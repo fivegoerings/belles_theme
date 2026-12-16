@@ -30,189 +30,212 @@
           "type": "string_item",
           "settings": {
             "string_name": "Genesis Black Magic 16",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "string-genesis-black-magic.jpg"
           }
         },
         "string_item_s02": {
           "type": "string_item",
           "settings": {
             "string_name": "Genesis Hexa Infinite 17",
-            "string_description": "Polyester \u2014 sample set"
+            "string_description": "Polyester — sample set"
           }
         },
         "string_item_s03": {
           "type": "string_item",
           "settings": {
             "string_name": "Genesis Hexonic 2.0 16L",
-            "string_description": "Polyester \u2014 sample set"
+            "string_description": "Polyester — sample set",
+            "image_url": "string-genesis-hexonic.jpg"
           }
         },
         "string_item_s04": {
           "type": "string_item",
           "settings": {
             "string_name": "Genesis NEW 17",
-            "string_description": "Polyester \u2014 sample set"
+            "string_description": "Polyester — sample set"
           }
         },
         "string_item_s05": {
           "type": "string_item",
           "settings": {
             "string_name": "Genesis Trionic Fire 16",
-            "string_description": "Polyester \u2014 sample set"
+            "string_description": "Polyester — sample set"
           }
         },
         "string_item_s06": {
           "type": "string_item",
           "settings": {
             "string_name": "Head Lynx 18",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-head-lynx.jpg?v=1795653153"
           }
         },
         "string_item_s07": {
           "type": "string_item",
           "settings": {
             "string_name": "Head Lynx Touch 17",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-head-lynx-touch.jpg?v=1795653156"
           }
         },
         "string_item_s08": {
           "type": "string_item",
           "settings": {
             "string_name": "Signum Pro Firestorm 17",
-            "string_description": "Polyester \u2014 sample set"
+            "string_description": "Polyester — sample set",
+            "image_url": "string-signum-firestorm.jpg"
           }
         },
         "string_item_s09": {
           "type": "string_item",
           "settings": {
             "string_name": "Signum Pro Yellow Jacket 17L",
-            "string_description": "Polyester \u2014 sample set"
+            "string_description": "Polyester — sample set"
           }
         },
         "string_item_s10": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Confidential 16",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/solinco-confidential-reel-dark-silver-656-bsco66__02842.jpg?v=1774642105"
           }
         },
         "string_item_s11": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Confidential Soft 17",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-confidential-soft-17.jpg?v=1795653141"
           }
         },
         "string_item_s12": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Confidential S-Pink 18",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-confidential-spink-18.jpg?v=1795653144"
           }
         },
         "string_item_s13": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Hyper-G Soft 17",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/20231128_SOL_Hyper-G-Soft_Set_BGR_GRY_1-1-768x768.jpg?v=1768343681"
           }
         },
         "string_item_s14": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Hyper-Mach BD",
-            "string_description": "Polyester hybrid"
+            "string_description": "Polyester hybrid",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-hyper-mach-bd.jpg?v=1795653160"
           }
         },
         "string_item_s15": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco MACH-10 17",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/20250203_SOL_Mach-10_Set_BGR_GRY_1-1-768x768.jpg?v=1768343863"
           }
         },
         "string_item_s16": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco MACH-10 18",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-mach10.jpg?v=1795653174"
           }
         },
         "string_item_s17": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Outlast 16L",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/3821E803-B38E-4EC6-B5EC-2A27EDD198EA-photo-6A5F3F4F-9C21-49D5-848F-31213467CE91.jpg?v=1797017728"
           }
         },
         "string_item_s18": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Pro-Stacked 16",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-prostacked-16-set.jpg?v=1795653170"
           }
         },
         "string_item_s19": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Pro-Stacked 16 Neon Green",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-prostacked-16-set-green.jpg?v=1795653325"
           }
         },
         "string_item_s20": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Tour Bite 17",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/str-tour-bite.jpg?v=1795653150"
           }
         },
         "string_item_s21": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Tour Bite Soft",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/20231121_SOL_Tour-Bite-Soft_Set_BGR_GRY_1-1-768x768.jpg?v=1768372343"
           }
         },
         "string_item_s22": {
           "type": "string_item",
           "settings": {
             "string_name": "Tecnifibre Razor Code White 17",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/IMG-4154.heic?v=1787338064"
           }
         },
         "string_item_s23": {
           "type": "string_item",
           "settings": {
             "string_name": "Tecnifibre Razor Code White 18",
-            "string_description": "Polyester"
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/IMG-4155.heic?v=1787337938"
           }
         },
         "string_item_s24": {
           "type": "string_item",
           "settings": {
             "string_name": "Babolat Xcel 16",
-            "string_description": "Multifilament"
+            "string_description": "Multifilament",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/IMG-4377.png?v=1788304370"
           }
         },
         "string_item_s25": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco Vanquish 17",
-            "string_description": "Multifilament"
+            "string_description": "Multifilament",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/20231108_SOL_Vanquish_Set_BGR_GRY_1-1-768x768.jpg?v=1768371612"
           }
         },
         "string_item_s26": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco X-Natural 16",
-            "string_description": "Multifilament"
+            "string_description": "Multifilament",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/20231114_SOL_X-Natural_Reel_BGR_GRY_1-1.webp?v=1769717384"
           }
         },
         "string_item_s27": {
           "type": "string_item",
           "settings": {
             "string_name": "Solinco X-Natural 17",
-            "string_description": "Multifilament"
+            "string_description": "Multifilament",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/20231114_SOL_X-Natural_Set_BGR_GRY_1-1-768x768.jpg?v=1768372081"
           }
         },
         "string_item_s28": {
@@ -226,21 +249,24 @@
           "type": "string_item",
           "settings": {
             "string_name": "Gosen OG-Sheep Micro 16 (Black)",
-            "string_description": "Synthetic gut"
+            "string_description": "Synthetic gut",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/012235_blk_1_grande_801f31f1-bb49-4c59-b53e-bae02d3cf9b9.webp?v=1780978657"
           }
         },
         "string_item_s30": {
           "type": "string_item",
           "settings": {
             "string_name": "Gosen OG-Sheep Micro 16 (White)",
-            "string_description": "Synthetic gut"
+            "string_description": "Synthetic gut",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/IMG_9F911254-A862-4216-B14E-40D4B1FAFDEC.jpg?v=1771911210"
           }
         },
         "string_item_s31": {
           "type": "string_item",
           "settings": {
             "string_name": "Wilson Synthetic Gut Power 16",
-            "string_description": "Synthetic gut"
+            "string_description": "Synthetic gut",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/wilson-synthetic-gut-power-16g-reel-660-white-bwsg68__18487.jpg?v=1774642678"
           }
         }
       },
@@ -277,7 +303,6 @@
         "string_item_s30",
         "string_item_s31"
       ],
-      
       "name": "Shop Strings",
       "settings": {
         "card_title": "Strings We Have On Hand",
@@ -466,10 +491,10 @@
   },
   "order": [
     "main",
+    "belle_shop_strings_bVhNcB",
     "belles_pricing_addons_gG9bzT",
     "belle_pricing_explainers",
     "belle_reviews_pricing",
-    "belle_shop_strings_bVhNcB",
     "belle_faq_pricing",
     "cta_inline_LiFkYw"
   ]

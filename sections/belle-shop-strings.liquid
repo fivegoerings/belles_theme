@@ -45,7 +45,15 @@
       {%- for block in section.blocks -%}
         {%- if block.type == 'string_item' -%}
           <div class="bss-row{% unless forloop.last %} bss-row--bordered{% endunless %}" {{ block.shopify_attributes }}>
-            <div class="bss-dot" aria-hidden="true"></div>
+            {%- if block.settings.image_url != blank -%}
+              {%- if block.settings.image_url contains 'http' -%}
+                <img class="bss-thumb" src="{{ block.settings.image_url }}" alt="" width="44" height="44" loading="lazy">
+              {%- else -%}
+                <img class="bss-thumb" src="{{ block.settings.image_url | asset_url }}" alt="" width="44" height="44" loading="lazy">
+              {%- endif -%}
+            {%- else -%}
+              <div class="bss-dot" aria-hidden="true"></div>
+            {%- endif -%}
             <div>
               <div class="bss-string-name">{{ block.settings.string_name }}</div>
               {%- if block.settings.string_description != blank -%}
@@ -172,6 +180,15 @@
     flex-shrink: 0;
   }
 
+  .bss-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #f4f4f4;
+  }
+
   .bss-string-name {
     font-size: 15px;
     font-weight: 700;
@@ -256,6 +273,11 @@
           "id": "string_description",
           "label": "Description",
           "default": "Firm, snappy co-poly with heavy spin and excellent control."
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Image URL (optional)"
         }
       ]
     }
