@@ -45,7 +45,7 @@
 
 .belle-article-meta {
   font-size: 14px;
-  color: #888;
+  color: #595959;
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -134,7 +134,7 @@
 }
 
 .belle-article-content a:hover {
-  color: var(--belle-gold);
+  color: #7a6420;
 }
 
 .belle-article-content ul,
@@ -327,7 +327,7 @@
 
 .belle-article-comment-header time {
   font-size: 13px;
-  color: #888;
+  color: #595959;
 }
 
 .belle-article-comment-content {
@@ -395,7 +395,7 @@
 
 .belle-article-form-note {
   font-size: 13px;
-  color: #888;
+  color: #595959;
   margin: 0 0 16px 0;
 }
 

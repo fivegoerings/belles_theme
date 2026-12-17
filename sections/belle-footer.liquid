@@ -102,6 +102,13 @@
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .belle-footer-cities-list,
+  .belle-footer-menu-list {
+    animation: none;
+  }
+}
 </style>
 
 <script>

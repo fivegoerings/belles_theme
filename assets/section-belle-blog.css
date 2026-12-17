@@ -174,7 +174,7 @@
 }
 
 .belle-blog-card-title a:hover {
-  color: var(--belle-gold);
+  color: #7a6420;
 }
 
 .belle-blog-card-excerpt {
@@ -232,7 +232,7 @@
 }
 
 .belle-blog-card-link:hover {
-  color: var(--belle-gold);
+  color: #7a6420;
 }
 
 .belle-blog-card-link:hover svg {
