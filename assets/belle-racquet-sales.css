@@ -207,7 +207,7 @@
     border-radius: 4px; font-family: 'Source Sans Pro', 'Source Sans Pro Fallback', sans-serif; font-size: 14px; background: #fff;
   }
   .brs-add {
-    width: 100%; background: var(--belle-green, #1a3c2a); color: #fff; border: none;
+    width: 100%; background: #c8a951; color: #0f2e1a; border: none;
     border-radius: 4px; padding: 14px; font-family: 'Source Sans Pro', 'Source Sans Pro Fallback', sans-serif;
     font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
     cursor: pointer; transition: opacity 0.15s;

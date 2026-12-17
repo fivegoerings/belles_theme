@@ -273,15 +273,15 @@
 
 .belle-faq-btn-primary {
   background: var(--belle-gold);
-  color: var(--belle-green);
+  color: #0f2e1a;
 }
 
 .belle-faq-btn-primary svg {
-  fill: var(--belle-green);
+  fill: #0f2e1a;
 }
 
 .belle-faq-btn-primary:hover {
-  background: #ddb632;
+  background: #c8a951;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }

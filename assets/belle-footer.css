@@ -166,8 +166,8 @@
   display: inline-block;
   margin-top: 16px;
   padding: 10px 20px;
-  background: var(--belle-green);
-  color: white;
+  background: var(--belle-gold);
+  color: #0f2e1a;
   text-decoration: none;
   border-radius: 4px;
   font-weight: 600;
@@ -177,7 +177,7 @@
 }
 
 .belle-footer-service-info .belle-cta-link:hover {
-  background: #234f35;
+  background: #c8a951;
   transform: translateY(-2px);
 }
 
