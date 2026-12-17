@@ -139,10 +139,10 @@
         bottom: 0;
         background: linear-gradient(
           180deg,
-          rgba(15, 46, 26, 0.92) 0%,
-          rgba(26, 71, 42, 0.85) 40%,
-          rgba(26, 71, 42, 0.80) 70%,
-          rgba(15, 46, 26, 0.92) 100%
+          rgba(15, 46, 26, 0.94) 0%,
+          rgba(26, 71, 42, 0.90) 40%,
+          rgba(26, 71, 42, 0.88) 70%,
+          rgba(15, 46, 26, 0.94) 100%
         );
         z-index: 1;
       }
@@ -214,10 +214,15 @@
         color: #ffffff;
         margin: 0 0 8px 0;
         letter-spacing: 1px;
+        text-shadow: 0 2px 12px rgba(15, 46, 26, 0.55);
       }
 
+      /* Lighter gold-text, not the decorative gold: #c8a951 washed out
+         over bright areas of the background photo at mobile crops
+         (Dec 16, 2026 contrast fix). --belle-gold-text stays above
+         4.5:1 on the overlay. */
       .belle-hero-v2 h1 span {
-        color: var(--belle-gold);
+        color: var(--belle-gold-text);
       }
 
       /* Tagline / subhead */
@@ -225,7 +230,8 @@
         font-family: 'Source Sans Pro', 'Source Sans Pro Fallback', sans-serif;
         font-size: 20px;
         line-height: 1.5;
-        color: rgba(255, 255, 255, 0.85);
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 8px rgba(15, 46, 26, 0.5);
         margin: 0 0 28px 0;
         max-width: 600px;
         margin-left: auto;
