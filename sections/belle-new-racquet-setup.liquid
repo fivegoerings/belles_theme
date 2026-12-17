@@ -23,6 +23,7 @@
     --belle-cream: #faf9f6;
 
     background: var(--belle-green);
+    color-scheme: dark;
     padding: 60px 24px;
     position: relative;
     overflow: hidden;
@@ -36,7 +37,9 @@
     right: -80px;
     width: 400px;
     height: 400px;
-    background: radial-gradient(ellipse, rgba(201, 162, 39, 0.04) 0%, transparent 70%);
+    /* Gold radial circle removed Dec 16, 2026 (contrast fix 2): at mobile
+       widths the heading's second line sat over this gold accent. */
+    background: none;
     pointer-events: none;
   }
 
@@ -72,7 +75,9 @@
   }
 
   .belle-nrs h2 span {
-    color: var(--belle-gold-text);
+    /* White, not pale gold (Dec 16, 2026 contrast fix 2): same washed-out
+       pairing as the hero headline. */
+    color: #ffffff;
   }
 
   .belle-nrs-body {

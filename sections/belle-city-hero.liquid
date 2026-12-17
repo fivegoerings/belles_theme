@@ -13,6 +13,7 @@
   --belle-green: #1a3c2a;
   --belle-gold: #c8a951;
   position: relative;
+  color-scheme: dark;
   min-height: 420px;
   display: flex;
   flex-direction: column;
@@ -21,7 +22,9 @@
 }
 
 .belle-hero--gradient {
-  background: linear-gradient(135deg, #1a3c2a 0%, #2d5a3d 50%, #1a3c2a 100%);
+  /* Unified to the homepage hero palette Dec 16, 2026: same greens
+     (#0f2e1a / #1a472a) and direction as belle-hero-section's scrim. */
+  background: linear-gradient(180deg, #0f2e1a 0%, #1a472a 40%, #1a472a 70%, #0f2e1a 100%);
 }
 
 .belle-hero--gradient::before {
@@ -44,7 +47,8 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(20, 48, 32, 0.50);
+  /* Same scrim as the homepage hero (Dec 16, 2026 unification). */
+  background: linear-gradient(180deg, rgba(15, 46, 26, 0.97) 0%, rgba(26, 71, 42, 0.96) 40%, rgba(26, 71, 42, 0.96) 70%, rgba(15, 46, 26, 0.97) 100%);
   pointer-events: none;
 }
 
@@ -61,8 +65,8 @@
 
 .belle-hero-eyebrow {
   display: inline-block;
-  background: rgba(200,169,81,0.18);
-  border: 1px solid rgba(200,169,81,0.45);
+  background: rgba(201,162,39,0.15);
+  border: 1px solid rgba(201,162,39,0.40);
   /* Light gold: 11px text on the tinted pill over #2d5a3d needs it for 4.5:1 */
   color: #f0dfa6;
   font-family: 'Source Sans Pro', sans-serif;
@@ -87,7 +91,7 @@
 .belle-hero-intro {
   font-family: 'Source Sans Pro', sans-serif;
   font-size: 17px;
-  color: rgba(255,255,255,0.88);
+  color: #ffffff;
   line-height: 1.6;
   max-width: 580px;
   margin: 0 auto 24px;
@@ -96,7 +100,7 @@
 .belle-hero-cta {
   display: inline-block;
   background: var(--belle-gold);
-  color: var(--belle-green) !important;
+  color: #0f2e1a !important;
   font-family: 'Bebas Neue', sans-serif;
   font-size: 22px;
   letter-spacing: 1px;
