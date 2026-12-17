@@ -210,6 +210,70 @@
             "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/IMG-4155.heic?v=1787337938"
           }
         },
+        "string_item_s32": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX Hexagon-X 16L (1.25) Pearl Red",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-hexagon-x.jpg?v=1797538662"
+          }
+        },
+        "string_item_s33": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX PentaPower 16L (1.28) Black",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-pentapower.jpg?v=1797538625"
+          }
+        },
+        "string_item_s34": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX Pro-Feel 16 (1.27) Natural",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-pro-feel.jpg?v=1797538702"
+          }
+        },
+        "string_item_s35": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX ProTour 17L (1.20) Blue",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-protour.jpg?v=1797538684"
+          }
+        },
+        "string_item_s36": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX Quadro Twist 16L (1.26) Black",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-quadro-twist.jpg?v=1797538644"
+          }
+        },
+        "string_item_s37": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX Square-X 16L (1.25) Black",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-square-x.jpg?v=1797538675"
+          }
+        },
+        "string_item_s38": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX Square-X Sharp 18 (1.15) Lime",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-square-x-sharp.jpg?v=1797538653"
+          }
+        },
+        "string_item_s39": {
+          "type": "string_item",
+          "settings": {
+            "string_name": "YTEX Triangle Twisted 16L (1.28) Purple",
+            "string_description": "Polyester",
+            "image_url": "https://cdn.shopify.com/s/files/1/0724/2694/6756/files/ytex-triangle-twisted.jpg?v=1797538693"
+          }
+        },
         "string_item_s24": {
           "type": "string_item",
           "settings": {
@@ -299,6 +363,14 @@
         "string_item_s21",
         "string_item_s22",
         "string_item_s23",
+        "string_item_s32",
+        "string_item_s33",
+        "string_item_s34",
+        "string_item_s35",
+        "string_item_s36",
+        "string_item_s37",
+        "string_item_s38",
+        "string_item_s39",
         "string_item_s24",
         "string_item_s25",
         "string_item_s26",
