@@ -9,7 +9,7 @@
   --belle-border: #e0e0e0;
 
   font-family: 'Source Sans Pro', 'Source Sans Pro Fallback', sans-serif;
-  padding: 60px 20px;
+  padding: 40px 20px;
   background: linear-gradient(180deg, var(--belle-cream) 0%, #fff 100%);
 }
 
@@ -175,7 +175,7 @@
   padding: 0 24px 24px 24px;
   font-size: 16px;
   color: #555;
-  line-height: 1.7;
+  line-height: 1.5;
   border-top: 1px solid var(--belle-border);
   margin-top: 0;
   padding-top: 20px;
@@ -304,7 +304,7 @@
 /* Responsive */
 @media screen and (max-width: 768px) {
   .belle-faq {
-    padding: 40px 16px;
+    padding: 32px 16px;
   }
 
   .belle-faq-title {
