@@ -634,8 +634,10 @@
         >Belle's Performance Tennis Shop - {{ section.settings.address }} - Professional Racquet Stringing</span
       >
 
-      <!-- Short tagline -->
-      <p class="belle-hero-tagline-v2">{{ section.settings.tagline }}</p>
+      <!-- Short tagline (only rendered when set; removed 2026-12-18 as redundant with the trust bar) -->
+      {%- if section.settings.tagline != blank -%}
+        <p class="belle-hero-tagline-v2">{{ section.settings.tagline }}</p>
+      {%- endif -%}
 
       <!-- CTA Buttons -->
       {%- comment -%}
