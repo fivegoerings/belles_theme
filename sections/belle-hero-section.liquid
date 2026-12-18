@@ -338,6 +338,7 @@
         align-items: center;
         gap: 8px;
         flex-wrap: wrap;
+        margin: 2px 0 26px;
         font-family: 'Source Sans Pro', 'Source Sans Pro Fallback', sans-serif;
         font-size: 14px;
         color: rgba(255, 255, 255, 0.7);
@@ -496,8 +497,10 @@
         }
 
         .belle-trust-bar {
-          flex-direction: column;
-          gap: 6px;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 6px 10px;
+          margin-bottom: 22px;
         }
 
         .belle-trust-divider {
@@ -639,6 +642,45 @@
         <p class="belle-hero-tagline-v2">{{ section.settings.tagline }}</p>
       {%- endif -%}
 
+      {%- comment -%}
+        Trust bar renders only when at least one item has text. Without this
+        the wrapper still emitted an empty div and its bottom margin, leaving
+        a gap under the headline when all three settings are blank. Moved
+        above the CTA 2026-12-18: price, turnaround and credential land
+        before the booking ask.
+      {%- endcomment -%}
+      {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
+      <!-- Trust Bar -->
+      <div class="belle-trust-bar">
+        {% if section.settings.trust_1 != blank %}
+          <div class="belle-trust-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            {{ section.settings.trust_1 }}
+          </div>
+        {% endif %}
+        {% if section.settings.trust_2 != blank %}
+          <div class="belle-trust-divider"></div>
+          <div class="belle-trust-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            {{ section.settings.trust_2 }}
+          </div>
+        {% endif %}
+        {% if section.settings.trust_3 != blank %}
+          <div class="belle-trust-divider"></div>
+          <div class="belle-trust-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            {{ section.settings.trust_3 }}
+          </div>
+        {% endif %}
+      </div>
+      {%- endif -%}
+
       <!-- CTA Buttons -->
       {%- comment -%}
         One dominant action: Book Racquet Stringing is the only gold button.
@@ -693,42 +735,6 @@
         {%- endif -%}
       </div>
 
-      {%- comment -%}
-        Trust bar renders only when at least one item has text. Without this
-        the wrapper still emitted an empty div and its bottom margin, leaving
-        a gap under the CTA when all three settings are blank.
-      {%- endcomment -%}
-      {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
-      <!-- Trust Bar -->
-      <div class="belle-trust-bar">
-        {% if section.settings.trust_1 != blank %}
-          <div class="belle-trust-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            {{ section.settings.trust_1 }}
-          </div>
-        {% endif %}
-        {% if section.settings.trust_2 != blank %}
-          <div class="belle-trust-divider"></div>
-          <div class="belle-trust-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            {{ section.settings.trust_2 }}
-          </div>
-        {% endif %}
-        {% if section.settings.trust_3 != blank %}
-          <div class="belle-trust-divider"></div>
-          <div class="belle-trust-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            {{ section.settings.trust_3 }}
-          </div>
-        {% endif %}
-      </div>
-      {%- endif -%}
     </div>
   </div>
 
