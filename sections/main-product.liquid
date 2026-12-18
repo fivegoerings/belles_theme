@@ -842,9 +842,16 @@
     {%- comment -%}
       Shopify's structured_data filter puts the description on the ProductGroup
       only, leaving each variant Product without one, which Search Console's
-      Merchant listings report flags as "Missing field description". This
-      supplementary block repeats the description per variant under the same
-      @id Shopify emits, so the two merge into one entity.
+      Merchant listings report flags as "Missing field description". An earlier
+      version of this block emitted only @id + description per variant, on the
+      assumption the two blocks merge by @id; Search Console's Product snippets
+      parser does not merge them, so those bare items were flagged invalid
+      ("Missing field name" / no offers) on Dec 17, 2026. This block now emits
+      a complete Product per variant under the same @id: name, description and
+      an Offer (price, currency, availability) carrying the shop's no-returns
+      policy as hasMerchantReturnPolicy (MerchantReturnNotPermitted, Randy's
+      Dec 17, 2026 decision). shippingDetails is deliberately not emitted:
+      the shop is local pickup only and does not ship.
     {%- endcomment -%}
     {%- if product.description != blank -%}
       <script type="application/ld+json">
@@ -855,7 +862,20 @@
               {
                 "@type": "Product",
                 "@id": {{ shop.url | append: variant.url | json }},
-                "description": {{ product.description | strip_html | json }}
+                "name": {% if variant.title == 'Default Title' %}{{ product.title | json }}{% else %}{{ product.title | append: ' - ' | append: variant.title | json }}{% endif %},
+                "description": {{ product.description | strip_html | json }},
+                "offers": {
+                  "@type": "Offer",
+                  "url": {{ shop.url | append: variant.url | json }},
+                  "priceCurrency": {{ shop.currency | json }},
+                  "price": {{ variant.price | divided_by: 100.0 | json }},
+                  "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+                  "hasMerchantReturnPolicy": {
+                    "@type": "MerchantReturnPolicy",
+                    "applicableCountry": {{ shop.address.country_code | default: 'US' | json }},
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                  }
+                }
               }{% unless forloop.last %},{% endunless %}
             {%- endfor -%}
           ]
