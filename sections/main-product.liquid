@@ -850,8 +850,11 @@
       a complete Product per variant under the same @id: name, description and
       an Offer (price, currency, availability) carrying the shop's no-returns
       policy as hasMerchantReturnPolicy (MerchantReturnNotPermitted, Randy's
-      Dec 17, 2026 decision). shippingDetails is deliberately not emitted:
-      the shop is local pickup only and does not ship.
+      Dec 17, 2026 decision). Image and brand are included too: the first
+      live test (Dec 17, 2026) showed Merchant listings parsing these
+      standalone items separately and flagging "Missing field image" as
+      critical. shippingDetails is deliberately not emitted: the shop is
+      local pickup only and does not ship.
     {%- endcomment -%}
     {%- if product.description != blank -%}
       <script type="application/ld+json">
@@ -863,6 +866,13 @@
                 "@type": "Product",
                 "@id": {{ shop.url | append: variant.url | json }},
                 "name": {% if variant.title == 'Default Title' %}{{ product.title | json }}{% else %}{{ product.title | append: ' - ' | append: variant.title | json }}{% endif %},
+                {%- assign belle_schema_image = variant.image | default: product.featured_image -%}
+                {%- if belle_schema_image -%}
+                "image": {{ belle_schema_image | image_url: width: 1024 | remove_first: 'https:' | remove_first: 'http:' | prepend: 'https:' | json }},
+                {%- endif -%}
+                {%- if product.vendor != blank -%}
+                "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+                {%- endif -%}
                 "description": {{ product.description | strip_html | json }},
                 "offers": {
                   "@type": "Offer",
