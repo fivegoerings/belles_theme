@@ -374,3 +374,13 @@
 .belle-footer-service-info .belle-footer-social {
   margin-top: 16px;
 }
+
+/* Keep the three social icons on one centered row in the Service Info column */
+.belle-footer-service-info .belle-social-list {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.belle-footer-service-info .belle-social-list .list-social__link {
+  padding: 0.4rem;
+}
