@@ -47,8 +47,8 @@
   --modal-height-offset: 3.2rem;
   position: absolute;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   margin: var(--modal-height-offset) auto 0;
   width: 100%;
   background-color: rgb(var(--color-background));
@@ -403,4 +403,29 @@ quick-add-bulk .quantity__input {
 
 .quantity__input-disabled {
   pointer-events: none;
+}
+
+/* Belle's: always-visible full-details pill in the quick-add popup.
+   The close toggle fix lives above: .quick-add-modal__content no longer uses
+   transform centering, which silently turned the toggle's position:fixed into
+   scroll-with-content positioning. Auto margins center the box instead. */
+.quick-add-modal__details-link {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 1rem 2.2rem;
+  border-radius: 999px;
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+  font-size: 1.4rem;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.quick-add-modal__details-link:hover {
+  text-decoration: underline;
 }
