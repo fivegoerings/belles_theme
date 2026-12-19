@@ -1492,3 +1492,25 @@ a.product__text {
     border: none;
   }
 }
+
+/* Belle's: racquet spec line + best-for tag under the price (custom.spec_line / custom.best_for); also renders inside quick view, which loads this section */
+.product-spec-line {
+  margin: 0.6rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  letter-spacing: 0.02rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.product-best-for {
+  margin: 0.6rem 0 0;
+}
+
+.product-best-for span {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.06);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
