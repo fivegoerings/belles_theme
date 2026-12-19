@@ -12,26 +12,20 @@
 {%- assign belle_groups = '98,99,100,110,115,junior' | split: ',' -%}
 
 {%- paginate collection.products by 50 -%}
-  {%- assign belle_map = '' -%}
-  {%- for product in collection.products -%}
-    {%- assign belle_g = '' -%}
-    {%- for c in product.collections -%}
-      {%- if c.handle == 'junior-racquets' -%}{%- assign belle_g = 'junior' -%}{%- endif -%}
-    {%- endfor -%}
-    {%- if belle_g == '' -%}
-      {%- assign belle_g = product.metafields.custom.spec_line.value | split: ' sq in' | first -%}
-    {%- endif -%}
-    {%- assign belle_map = belle_map | append: product.handle | append: ':' | append: belle_g | append: ';' -%}
-  {%- endfor -%}
-
   <div class="section-{{ section.id }}-padding page-width">
     <nav class="belle-head-nav" aria-label="Shop by head size">
       <span class="belle-head-nav-label">Shop by head size:</span>
       {%- for key in belle_groups -%}
         {%- assign belle_count = 0 -%}
         {%- for product in collection.products -%}
-          {%- assign belle_key = belle_map | split: product.handle | last | split: ';' | first | remove_first: ':' -%}
-          {%- if belle_key == key -%}{%- assign belle_count = belle_count | plus: 1 -%}{%- endif -%}
+          {%- assign belle_g = '' -%}
+          {%- for c in product.collections -%}
+            {%- if c.handle == 'junior-racquets' -%}{%- assign belle_g = 'junior' -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if belle_g == '' -%}
+            {%- assign belle_g = product.metafields.custom.spec_line.value | split: ' sq in' | first -%}
+          {%- endif -%}
+          {%- if belle_g == key -%}{%- assign belle_count = belle_count | plus: 1 -%}{%- endif -%}
         {%- endfor -%}
         {%- if belle_count > 0 -%}
           <a class="belle-head-chip" href="#head-{{ section.id }}-{{ key }}">{% if key == 'junior' %}Junior{% else %}{{ key }} sq in{% endif %}</a>
@@ -40,20 +34,32 @@
     </nav>
 
     {%- for key in belle_groups -%}
-      {%- assign belle_items = '' -%}
+      {%- assign belle_has = false -%}
       {%- for product in collection.products -%}
-        {%- assign belle_key = belle_map | split: product.handle | last | split: ';' | first | remove_first: ':' -%}
-        {%- if belle_key == key -%}{%- assign belle_items = belle_items | append: product.handle | append: ';' -%}{%- endif -%}
+        {%- assign belle_g = '' -%}
+        {%- for c in product.collections -%}
+          {%- if c.handle == 'junior-racquets' -%}{%- assign belle_g = 'junior' -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if belle_g == '' -%}
+          {%- assign belle_g = product.metafields.custom.spec_line.value | split: ' sq in' | first -%}
+        {%- endif -%}
+        {%- if belle_g == key -%}{%- assign belle_has = true -%}{%- endif -%}
       {%- endfor -%}
-      {%- if belle_items != '' -%}
+      {%- if belle_has -%}
         <h2 id="head-{{ section.id }}-{{ key }}" class="belle-head-group-title">
           {% if key == 'junior' %}Junior racquets{% else %}{{ key }} sq in{% endif %}
         </h2>
         <ul class="grid product-grid grid--3-col-desktop grid--2-col-tablet-down" role="list">
           {%- assign belle_lazy = false -%}
           {%- for product in collection.products -%}
-            {%- assign belle_key = belle_map | split: product.handle | last | split: ';' | first | remove_first: ':' -%}
-            {%- if belle_key == key -%}
+            {%- assign belle_g = '' -%}
+            {%- for c in product.collections -%}
+              {%- if c.handle == 'junior-racquets' -%}{%- assign belle_g = 'junior' -%}{%- endif -%}
+            {%- endfor -%}
+            {%- if belle_g == '' -%}
+              {%- assign belle_g = product.metafields.custom.spec_line.value | split: ' sq in' | first -%}
+            {%- endif -%}
+            {%- if belle_g == key -%}
               <li class="grid__item">
                 {% render 'card-product',
                   card_product: product,
