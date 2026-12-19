@@ -303,6 +303,18 @@
             </div>
           </div>
         {%- endif -%}
+        {%- comment -%} Social Icons {%- endcomment -%}
+        {%- liquid
+          assign has_social = false
+          if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank
+            assign has_social = true
+          endif
+        -%}
+        {%- if has_social -%}
+          <div class="belle-footer-social">
+            {%- render 'social-icons', class: 'belle-social-list' -%}
+          </div>
+        {%- endif -%}
       </div>
 
       {%- comment -%} Column 4: Areas We Serve (collapsible) {%- endcomment -%}
@@ -337,19 +349,6 @@
 
     {%- comment -%} Bottom Bar {%- endcomment -%}
     <div class="belle-footer-bottom">
-
-      {%- comment -%} Social Icons {%- endcomment -%}
-      {%- liquid
-        assign has_social = false
-        if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank
-          assign has_social = true
-        endif
-      -%}
-      {%- if has_social -%}
-        <div class="belle-footer-social">
-          {%- render 'social-icons', class: 'belle-social-list' -%}
-        </div>
-      {%- endif -%}
 
       <p class="belle-footer-brand-info">Belle's Performance Tennis Shop is a brand of Goering Ventures LLC</p>
       <p class="belle-footer-legal">

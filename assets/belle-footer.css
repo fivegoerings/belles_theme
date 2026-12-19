@@ -369,3 +369,8 @@
 .belle-footer-service-info .belle-footer-membership-logos img {
   max-width: 100%;
 }
+
+/* Social icons now sit under the membership logos in the Service Info column */
+.belle-footer-service-info .belle-footer-social {
+  margin-top: 16px;
+}
