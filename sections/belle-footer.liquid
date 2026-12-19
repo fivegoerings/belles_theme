@@ -200,6 +200,55 @@
         <p class="belle-footer-tagline">{{ section.settings.footer_tagline | default: "Expert Racquet Stringing in Kansas City Northland" }}</p>
         <p class="belle-footer-value-prop">{{ section.settings.footer_value_prop | default: "Convenient local service with Solinco demo racquets available" }}</p>
         
+      </div>
+
+      {%- comment -%} Column 2: Quick Links (collapsible) {%- endcomment -%}
+      <div class="belle-footer-column">
+        <h3>Quick Links</h3>
+        <button class="belle-footer-menu-toggle" aria-expanded="false" aria-controls="belle-footer-menu">
+          Menu
+          <svg class="belle-footer-menu-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M7 10l5 5 5-5z"/>
+          </svg>
+        </button>
+        <ul class="belle-footer-links belle-footer-menu-list" id="belle-footer-menu" hidden>
+          {%- if section.settings.quick_links_menu != blank -%}
+            {%- for link in linklists[section.settings.quick_links_menu].links -%}
+              {%- liquid
+                assign is_calendly = false
+                assign lower_url = link.url | downcase
+                assign lower_title = link.title | downcase
+                if lower_url contains 'calendly' or lower_url contains 'cal.com' or lower_url contains 'schedule' or lower_title contains 'schedule' or lower_title contains 'book'
+                  assign is_calendly = true
+                endif
+              -%}
+              <li>
+                {%- if is_calendly -%}
+                  <a href="#" data-cal-modal="true">{{ link.title }}</a>
+                {%- else -%}
+                  <a href="{{ link.url }}">{{ link.title }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- comment -%} Fallback links if no menu is selected {%- endcomment -%}
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li><a href="#" data-cal-modal="true">Schedule</a></li>
+            <li><a href="/pages/racquet-stringing-prices-kansas-city-northland">Pricing</a></li>
+            {%- if section.settings.show_gallery_link -%}
+              <li><a href="/pages/professional-tennis-stringing-gallery-kansas-city-northland">Our Work</a></li>
+            {%- endif -%}
+            <li><a href="/pages/faq">FAQ</a></li>
+            <li><a href="/blogs/news">Blog</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      {%- comment -%} Column 3: Service Info {%- endcomment -%}
+      <div class="belle-footer-column belle-footer-service-info">
+        <h3>Service Info</h3>
+        <p><strong>By Appointment Only</strong></p>
+         <a href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=footer_serviceinfo" data-cal-modal="true" class="belle-cta-link">Book Racquet Stringing</a>
         {%- if section.settings.usrsa_logo != blank or section.settings.iart_logo != blank -%}
           <div class="belle-footer-usrsa">
             <p class="belle-footer-usrsa-label">Member</p>
@@ -254,55 +303,6 @@
             </div>
           </div>
         {%- endif -%}
-      </div>
-
-      {%- comment -%} Column 2: Quick Links (collapsible) {%- endcomment -%}
-      <div class="belle-footer-column">
-        <h3>Quick Links</h3>
-        <button class="belle-footer-menu-toggle" aria-expanded="false" aria-controls="belle-footer-menu">
-          Menu
-          <svg class="belle-footer-menu-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16">
-            <path d="M7 10l5 5 5-5z"/>
-          </svg>
-        </button>
-        <ul class="belle-footer-links belle-footer-menu-list" id="belle-footer-menu" hidden>
-          {%- if section.settings.quick_links_menu != blank -%}
-            {%- for link in linklists[section.settings.quick_links_menu].links -%}
-              {%- liquid
-                assign is_calendly = false
-                assign lower_url = link.url | downcase
-                assign lower_title = link.title | downcase
-                if lower_url contains 'calendly' or lower_url contains 'cal.com' or lower_url contains 'schedule' or lower_title contains 'schedule' or lower_title contains 'book'
-                  assign is_calendly = true
-                endif
-              -%}
-              <li>
-                {%- if is_calendly -%}
-                  <a href="#" data-cal-modal="true">{{ link.title }}</a>
-                {%- else -%}
-                  <a href="{{ link.url }}">{{ link.title }}</a>
-                {%- endif -%}
-              </li>
-            {%- endfor -%}
-          {%- else -%}
-            {%- comment -%} Fallback links if no menu is selected {%- endcomment -%}
-            <li><a href="{{ routes.root_url }}">Home</a></li>
-            <li><a href="#" data-cal-modal="true">Schedule</a></li>
-            <li><a href="/pages/racquet-stringing-prices-kansas-city-northland">Pricing</a></li>
-            {%- if section.settings.show_gallery_link -%}
-              <li><a href="/pages/professional-tennis-stringing-gallery-kansas-city-northland">Our Work</a></li>
-            {%- endif -%}
-            <li><a href="/pages/faq">FAQ</a></li>
-            <li><a href="/blogs/news">Blog</a></li>
-          {%- endif -%}
-        </ul>
-      </div>
-
-      {%- comment -%} Column 3: Service Info {%- endcomment -%}
-      <div class="belle-footer-column belle-footer-service-info">
-        <h3>Service Info</h3>
-        <p><strong>By Appointment Only</strong></p>
-         <a href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=footer_serviceinfo" data-cal-modal="true" class="belle-cta-link">Book Racquet Stringing</a>
       </div>
 
       {%- comment -%} Column 4: Areas We Serve (collapsible) {%- endcomment -%}

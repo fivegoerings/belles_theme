@@ -364,3 +364,8 @@
   width: auto;
   border-radius: 3px;
 }
+
+/* Membership logos now sit in the narrower Service Info column: never overflow it */
+.belle-footer-service-info .belle-footer-membership-logos img {
+  max-width: 100%;
+}
