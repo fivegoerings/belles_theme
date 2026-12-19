@@ -1,0 +1,117 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Belle's: All Racquets grouped by head size with jump links.
+  Group key per product: 'junior' when the product is in the Junior Racquets
+  collection, otherwise the head size parsed from custom.spec_line.
+{%- endcomment -%}
+
+{%- assign belle_groups = '98,99,100,110,115,junior' | split: ',' -%}
+
+{%- paginate collection.products by 50 -%}
+  {%- assign belle_map = '' -%}
+  {%- for product in collection.products -%}
+    {%- assign belle_g = '' -%}
+    {%- for c in product.collections -%}
+      {%- if c.handle == 'junior-racquets' -%}{%- assign belle_g = 'junior' -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if belle_g == '' -%}
+      {%- assign belle_g = product.metafields.custom.spec_line.value | split: ' sq in' | first -%}
+    {%- endif -%}
+    {%- assign belle_map = belle_map | append: product.handle | append: ':' | append: belle_g | append: ';' -%}
+  {%- endfor -%}
+
+  <div class="section-{{ section.id }}-padding page-width">
+    <nav class="belle-head-nav" aria-label="Shop by head size">
+      <span class="belle-head-nav-label">Shop by head size:</span>
+      {%- for key in belle_groups -%}
+        {%- assign belle_count = 0 -%}
+        {%- for product in collection.products -%}
+          {%- assign belle_key = belle_map | split: product.handle | last | split: ';' | first | remove_first: ':' -%}
+          {%- if belle_key == key -%}{%- assign belle_count = belle_count | plus: 1 -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if belle_count > 0 -%}
+          <a class="belle-head-chip" href="#head-{{ section.id }}-{{ key }}">{% if key == 'junior' %}Junior{% else %}{{ key }} sq in{% endif %}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    {%- for key in belle_groups -%}
+      {%- assign belle_items = '' -%}
+      {%- for product in collection.products -%}
+        {%- assign belle_key = belle_map | split: product.handle | last | split: ';' | first | remove_first: ':' -%}
+        {%- if belle_key == key -%}{%- assign belle_items = belle_items | append: product.handle | append: ';' -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if belle_items != '' -%}
+        <h2 id="head-{{ section.id }}-{{ key }}" class="belle-head-group-title">
+          {% if key == 'junior' %}Junior racquets{% else %}{{ key }} sq in{% endif %}
+        </h2>
+        <ul class="grid product-grid grid--3-col-desktop grid--2-col-tablet-down" role="list">
+          {%- assign belle_lazy = false -%}
+          {%- for product in collection.products -%}
+            {%- assign belle_key = belle_map | split: product.handle | last | split: ';' | first | remove_first: ':' -%}
+            {%- if belle_key == key -%}
+              <li class="grid__item">
+                {% render 'card-product',
+                  card_product: product,
+                  media_aspect_ratio: 'adapt',
+                  image_shape: 'default',
+                  show_secondary_image: false,
+                  show_vendor: false,
+                  show_rating: false,
+                  lazy_load: belle_lazy,
+                  quick_add: 'standard',
+                  section_id: section.id,
+                  product_view_context: 'collection'
+                %}
+              </li>
+              {%- assign belle_lazy = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endpaginate -%}
+
+<style>
+  .belle-head-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .belle-head-nav-label {
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+  .belle-head-chip {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(var(--color-foreground), 0.3);
+    border-radius: 999px;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+    font-size: 1.4rem;
+    line-height: 1.4;
+  }
+  .belle-head-chip:hover {
+    border-color: rgb(var(--color-foreground));
+  }
+  .belle-head-group-title {
+    margin: 2.8rem 0 1.2rem;
+    scroll-margin-top: 140px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Belle head-size groups",
+  "settings": [],
+  "presets": [{ "name": "Belle head-size groups" }]
+}
+{% endschema %}
