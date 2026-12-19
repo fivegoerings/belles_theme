@@ -194,7 +194,7 @@
     note: {{ section.settings.modal_note | default: "Secure checkout. We arrange your QuikTrip handoff after your order." | json }},
     stringing: {
       variantId: {{ section.settings.stringing_variant_id | json }},
-      priceLabel: {{ section.settings.stringing_price_label | default: "+$25" | json }}
+      priceLabel: {{ section.settings.stringing_price_label | default: "- Free" | json }}
     },
     stringVariants: {
       {%- liquid
@@ -348,9 +348,9 @@
       "type": "text",
       "id": "stringing_variant_id",
       "label": "Stringing product variant ID",
-      "info": "Create a hidden 'Stringing With Racquet Purchase' product at $25, then paste its variant ID here. Leave blank to hide the stringing option. Get the ID from the product's .js URL or the variant's admin URL after '/variants/'."
+      "info": "Create a hidden 'Stringing With Racquet Purchase' product at $0, then paste its variant ID here. Leave blank to hide the stringing option. Get the ID from the product's .js URL or the variant's admin URL after '/variants/'."
     },
-    { "type": "text", "id": "stringing_price_label", "label": "Stringing toggle price", "default": "+$25" },
+    { "type": "text", "id": "stringing_price_label", "label": "Stringing toggle price", "default": "- Free" },
     { "type": "textarea", "id": "stringing_subtext", "label": "Stringing helper text", "default": "Discounted with your racquet purchase, paid at checkout. Standard string included. We string your racquet before your QuikTrip handoff. Premium strings, if you choose them, are billed separately after." },
     { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
