@@ -83,6 +83,12 @@
                 "padding_bottom": 12
             }
         },
+        "belle-compare": {
+            "type": "belle-compare-racquets",
+            "settings": {
+                "heading": "Compare racquets"
+            }
+        },
         "related-products": {
             "type": "related-products",
             "settings": {
@@ -104,6 +110,7 @@
     },
     "order": [
         "main",
+        "belle-compare",
         "related-products"
     ]
 }

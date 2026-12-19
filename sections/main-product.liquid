@@ -120,6 +120,9 @@
                 {%- if product.metafields.custom.best_for != blank -%}
                   <p class="product-best-for"><span>{{ product.metafields.custom.best_for }}</span></p>
                 {%- endif -%}
+                {%- if product.metafields.custom.spec_line != blank -%}
+                  <p class="product-pickup-note">Local pickup only — QuikTrip, 9600 N Oak Trafficway, Kansas City. No shipping.</p>
+                {%- endif -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>

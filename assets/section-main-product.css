@@ -1514,3 +1514,10 @@ a.product__text {
   font-size: 1.3rem;
   line-height: 1.5;
 }
+
+.product-pickup-note {
+  margin: 0.8rem 0 0;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.85);
+}

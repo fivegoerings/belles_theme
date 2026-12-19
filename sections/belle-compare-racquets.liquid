@@ -1,0 +1,116 @@
+{%- comment -%}
+  Belle's: racquet comparison block. Renders only on products carrying
+  custom.spec_line (the Solinco racquets). Shows contrasting frames from
+  other buckets (power / oversize / light / control / extended) with their
+  spec line and best-for tag; junior pages compare within the junior range.
+{%- endcomment -%}
+{%- if product.metafields.custom.spec_line != blank -%}
+  {%- assign needle = ',' | append: product.handle | append: ',' -%}
+  {%- assign control_s = ',solinco-whiteout-v2-camo-98-305,solinco-whiteout-v2-camo-98-305-18x20,solinco-braindead-whiteout-v2-98-305,chroma-99-305,' -%}
+  {%- assign power_s = ',solinco-blackout-v2-100-300,solinco-blackout-v2-100-285,' -%}
+  {%- assign light_s = ',solinco-whiteout-v2-290-98,blackout-v2-100-265,' -%}
+  {%- assign oversize_s = ',solinco-blackout-v2-110-268,solinco-prizm-115,solinco-blackout-v2-110,' -%}
+  {%- assign extended_s = ',solinco-whiteout-v2-camo-98-305-xtended,solinco-whiteout-v2-camo-98-305-xtended-18x20,solinco-blackout-v2-100-300-xtended,' -%}
+  {%- assign junior_s = ',solinco-shadow-aluminum-25,solinco-shadow-aluminum-23,solinco-shadow-aluminum-junior-21,solinco-jr-shadow-19-junior-racquet,solinco-blackout-v2-100-245-26,' -%}
+
+  {%- assign current_bucket = '' -%}
+  {%- if junior_s contains needle -%}{%- assign current_bucket = 'junior' -%}
+  {%- elsif control_s contains needle -%}{%- assign current_bucket = 'control' -%}
+  {%- elsif power_s contains needle -%}{%- assign current_bucket = 'power' -%}
+  {%- elsif light_s contains needle -%}{%- assign current_bucket = 'light' -%}
+  {%- elsif oversize_s contains needle -%}{%- assign current_bucket = 'oversize' -%}
+  {%- elsif extended_s contains needle -%}{%- assign current_bucket = 'extended' -%}
+  {%- endif -%}
+
+  {%- assign picks = '' -%}
+  {%- assign pick_cap = 3 -%}
+  {%- if current_bucket == 'junior' -%}
+    {%- assign pick_cap = 4 -%}
+    {%- assign handles = junior_s | remove_first: ',' | split: ',' -%}
+    {%- for h in handles -%}
+      {%- if h != product.handle -%}
+        {%- assign p = all_products[h] -%}
+        {%- if p != blank and p.available -%}
+          {%- assign picks = picks | append: h | append: ',' -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign bucket_order = 'power,oversize,light,control,extended' | split: ',' -%}
+    {%- for b in bucket_order -%}
+      {%- if b == current_bucket -%}{%- continue -%}{%- endif -%}
+      {%- assign list_s = '' -%}
+      {%- case b -%}
+        {%- when 'power' -%}{%- assign list_s = power_s -%}
+        {%- when 'oversize' -%}{%- assign list_s = oversize_s -%}
+        {%- when 'light' -%}{%- assign list_s = light_s -%}
+        {%- when 'control' -%}{%- assign list_s = control_s -%}
+        {%- when 'extended' -%}{%- assign list_s = extended_s -%}
+      {%- endcase -%}
+      {%- assign handles = list_s | remove_first: ',' | split: ',' -%}
+      {%- for h in handles -%}
+        {%- assign p = all_products[h] -%}
+        {%- if p != blank and p.available and p.id != product.id -%}
+          {%- assign picks = picks | append: h | append: ',' -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign pick_count = picks | split: ',' | size -%}
+      {%- if pick_count >= pick_cap -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- assign pick_handles = picks | split: ',' -%}
+  {%- if pick_handles.size > 0 -%}
+    <div class="belle-compare page-width">
+      <h2 class="belle-compare__heading">{{ section.settings.heading }}</h2>
+      <ul class="belle-compare__grid{% if current_bucket == 'junior' %} belle-compare__grid--4{% endif %}" role="list">
+        {%- for h in pick_handles limit: pick_cap -%}
+          {%- assign p = all_products[h] -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          <li class="belle-compare__item">
+            <a class="belle-compare__link" href="{{ p.url }}">
+              {%- if p.featured_image -%}
+                <img src="{{ p.featured_image | image_url: width: 400 }}" alt="{{ p.featured_image.alt | escape }}" width="400" height="{{ 400 | divided_by: p.featured_image.aspect_ratio | round }}" loading="lazy">
+              {%- endif -%}
+              <span class="belle-compare__title">{{ p.title }}</span>
+              <span class="belle-compare__price">{{ p.price | money }}</span>
+              {%- if p.metafields.custom.spec_line != blank -%}
+                <span class="belle-compare__spec">{{ p.metafields.custom.spec_line }}</span>
+              {%- endif -%}
+              {%- if p.metafields.custom.best_for != blank -%}
+                <span class="belle-compare__bestfor"><span>{{ p.metafields.custom.best_for }}</span></span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .belle-compare { margin-top: 4rem; margin-bottom: 4rem; }
+  .belle-compare__heading { margin: 0 0 1.6rem; }
+  .belle-compare__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+  .belle-compare__grid--4 { grid-template-columns: repeat(4, 1fr); }
+  @media screen and (max-width: 749px) {
+    .belle-compare__grid, .belle-compare__grid--4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .belle-compare__link { display: block; text-decoration: none; color: rgb(var(--color-foreground)); }
+  .belle-compare__link img { width: 100%; height: auto; display: block; }
+  .belle-compare__title { display: block; margin-top: 0.8rem; font-weight: 600; line-height: 1.35; }
+  .belle-compare__price { display: block; margin-top: 0.3rem; }
+  .belle-compare__spec { display: block; margin-top: 0.4rem; font-size: 1.4rem; line-height: 1.4; color: rgba(var(--color-foreground), 0.75); }
+  .belle-compare__bestfor { display: block; margin-top: 0.6rem; }
+  .belle-compare__bestfor span { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px; background: rgba(var(--color-foreground), 0.06); font-size: 1.3rem; line-height: 1.5; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Belle Compare Racquets",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Compare racquets" }
+  ]
+}
+{% endschema %}
