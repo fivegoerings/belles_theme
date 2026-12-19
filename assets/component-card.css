@@ -593,3 +593,25 @@
     clip-path: polygon(var(--shape--blob-5));
   }
 }
+
+/* Belle's: racquet spec line + best-for tag on product cards (data: custom.spec_line / custom.best_for metafields) */
+.card-spec-line {
+  margin: 0.4rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: 0.02rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.card-best-for {
+  margin: 0.5rem 0 0;
+}
+
+.card-best-for span {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(var(--color-foreground), 0.06);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}

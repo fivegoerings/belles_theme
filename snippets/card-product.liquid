@@ -207,6 +207,12 @@
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- if card_product.metafields.custom.spec_line != blank -%}
+                <p class="card-spec-line">{{ card_product.metafields.custom.spec_line }}</p>
+              {%- endif -%}
+              {%- if card_product.metafields.custom.best_for != blank -%}
+                <p class="card-best-for"><span>{{ card_product.metafields.custom.best_for }}</span></p>
+              {%- endif -%}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid
@@ -515,6 +521,12 @@
                             <h3>{{ card_product.title | escape }}</h3>
                           </a>
                           {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- if card_product.metafields.custom.spec_line != blank -%}
+                <p class="card-spec-line">{{ card_product.metafields.custom.spec_line }}</p>
+              {%- endif -%}
+              {%- if card_product.metafields.custom.best_for != blank -%}
+                <p class="card-best-for"><span>{{ card_product.metafields.custom.best_for }}</span></p>
+              {%- endif -%}
                           {%- if card_product.quantity_price_breaks_configured? -%}
                             <div class="card__information-volume-pricing-note">
                               <span class="caption">{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -530,6 +542,12 @@
                             </h3>
                           </a>
                           {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- if card_product.metafields.custom.spec_line != blank -%}
+                <p class="card-spec-line">{{ card_product.metafields.custom.spec_line }}</p>
+              {%- endif -%}
+              {%- if card_product.metafields.custom.best_for != blank -%}
+                <p class="card-best-for"><span>{{ card_product.metafields.custom.best_for }}</span></p>
+              {%- endif -%}
                           {%- if card_product.quantity_price_breaks_configured? -%}
                             <div class="card__information-volume-pricing-note">
                               <span class="caption">{{ 'products.product.volume_pricing.note' | t }}</span>
