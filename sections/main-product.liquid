@@ -113,6 +113,10 @@
                     show_badges: true,
                     price_class: 'price--large'
                   -%}
+                  {%- assign belle_variant = product.selected_or_first_available_variant -%}
+                  {%- if belle_variant.inventory_management == 'shopify' and belle_variant.inventory_quantity <= 0 and belle_variant.inventory_policy == 'continue' and belle_variant.available -%}
+                    <p class="product-backorder-note">{{ product.metafields.specs.backorder_note | default: 'Backordered — ready for pickup in 7–10 days' }}</p>
+                  {%- endif -%}
                 </div>
                 {%- if product.metafields.custom.spec_line != blank -%}
                   <p class="product-spec-line">{{ product.metafields.custom.spec_line }}</p>
@@ -591,10 +595,6 @@
               </script>
               
               {%- when 'buy_buttons' -%}
-                {%- assign belle_variant = product.selected_or_first_available_variant -%}
-                {%- if belle_variant.inventory_management == 'shopify' and belle_variant.inventory_quantity <= 0 and belle_variant.inventory_policy == 'continue' and belle_variant.available -%}
-                  <p class="product-backorder-note">{{ product.metafields.specs.backorder_note | default: 'Backordered — ready for pickup in 7–10 days' }}</p>
-                {%- endif -%}
                 {%- render 'buy-buttons',
                   block: block,
                   product: product,

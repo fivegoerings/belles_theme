@@ -1525,7 +1525,7 @@ a.product__text {
 /* Belle's: per-grip backorder note above the buy buttons (zero-stock, continue-selling variant selected) */
 .product-backorder-note {
   display: inline-block;
-  margin: 0 0 1rem;
+  margin: 0.8rem 0 0.2rem;
   padding: 0.4rem 1rem;
   border-radius: 999px;
   background: rgba(238, 148, 65, 0.18);
