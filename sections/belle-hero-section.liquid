@@ -727,6 +727,7 @@
             transition: transform 0.2s ease;
           }
           .belle-sticky-bar.belle-sticky-visible { transform: translateY(0); }
+          body.overflow-hidden .belle-sticky-bar.belle-sticky-visible,
           body.overflow-hidden-mobile .belle-sticky-bar.belle-sticky-visible,
           body.overflow-hidden-tablet .belle-sticky-bar.belle-sticky-visible { transform: translateY(calc(-110% - var(--header-height, 0px))); }
           .belle-sticky-text { color: #ffffff; font-size: 14px; font-weight: 600; line-height: 1.3; }
