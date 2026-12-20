@@ -181,6 +181,13 @@
   body.overflow-hidden-tablet .bp-sticky-bar.bp-sticky-visible {
     transform: translateY(calc(-110% - var(--header-height, 0px)));
   }
+  @media (min-width: 990px) {
+    .bp-sticky-bar {
+      max-width: 120rem;
+      margin: 0 auto;
+      border-radius: 0 0 8px 8px;
+    }
+  }
   .bp-sticky-text {
     color: #ffffff;
     font-size: 14px;
