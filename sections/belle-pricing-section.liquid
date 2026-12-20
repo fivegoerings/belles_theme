@@ -525,12 +525,14 @@
           </span>
         </div>
 
+        {%- unless section.settings.hide_hero_cta -%}
         <a
           href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content={{ section.settings.cta_utm_content | default: 'pricing_top' | url_encode }}"
           class="bp-cta-gold"
         >
           Book Racquet Stringing
         </a>
+        {%- endunless -%}
 
         {%- if section.settings.show_sticky_bar -%}
           <div class="bp-sticky-bar" id="bp-sticky-bar-{{ section.id }}" aria-hidden="true">
@@ -542,7 +544,7 @@
               var wrap = document.getElementById('shopify-section-{{ section.id }}');
               if (!wrap) return;
               var bar = wrap.querySelector('.bp-sticky-bar');
-              var gold = wrap.querySelector('.bp-cta-gold');
+              var gold = wrap.querySelector('.bp-price-card');
               if (!bar || !gold) return;
               var btn = bar.querySelector('.bp-sticky-btn');
               var sync = function () {
@@ -707,6 +709,13 @@
       "id": "show_sticky_bar",
       "label": "Show the sticky Book bar on scroll",
       "info": "Turn on only for the dedicated pricing page. Leave off on city pages.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_hero_cta",
+      "label": "Hide the hero Book button",
+      "info": "Turn on only for the dedicated pricing page, where the sticky bar is the CTA. Leave off on city pages.",
       "default": false
     }
   ],

@@ -14,7 +14,8 @@
       "settings": {
         "title": "Racquet Stringing Prices in the Kansas City Northland",
         "season_notice": "",
-        "show_sticky_bar": true
+        "show_sticky_bar": true,
+        "hide_hero_cta": true
       }
     },
     "belles_pricing_addons_gG9bzT": {
@@ -484,7 +485,7 @@
       "settings": {
         "cta_heading": "Book a Northland Drop-Off",
         "cta_description": "Choose a QuikTrip drop-off time. Strings are included, no deposit is required, and you pay after the racquet is done.",
-        "schedule_button_text": "Book Racquet Stringing",
+        "schedule_button_text": "",
         "schedule_link": "https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=pricing_bottom"
       }
     },
