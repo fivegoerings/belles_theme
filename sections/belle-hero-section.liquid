@@ -754,17 +754,23 @@
             if (!bar) return;
             document.body.appendChild(bar);
             var btn = bar.querySelector('.belle-sticky-btn');
+            var headerEl = document.querySelector('.section-header');
+            var place = function () {
+              if (headerEl) bar.style.top = headerEl.getBoundingClientRect().bottom + 'px';
+            };
             var initialY = window.scrollY;
             var engaged = initialY <= 10;
             var sync = function () {
               if (!engaged && window.scrollY > initialY + 5) engaged = true;
               var show = engaged && window.scrollY > 10;
+              place();
               bar.classList.toggle('belle-sticky-visible', show);
               bar.setAttribute('aria-hidden', show ? 'false' : 'true');
               btn.tabIndex = show ? 0 : -1;
             };
             document.addEventListener('scroll', sync, { passive: true });
             window.addEventListener('resize', sync);
+            if (window.ResizeObserver && headerEl) new ResizeObserver(place).observe(headerEl);
             sync();
           })();
         </script>
