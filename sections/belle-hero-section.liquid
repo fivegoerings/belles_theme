@@ -756,7 +756,10 @@
             var btn = bar.querySelector('.belle-sticky-btn');
             var headerEl = document.querySelector('.section-header');
             var place = function () {
-              if (headerEl) bar.style.top = headerEl.getBoundingClientRect().bottom + 'px';
+              if (!headerEl) return;
+            var b = headerEl.getBoundingClientRect().bottom;
+            var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
+            bar.style.top = (hh && b > hh ? hh : b) + 'px';
             };
             var initialY = window.scrollY;
             var engaged = initialY <= 10;
