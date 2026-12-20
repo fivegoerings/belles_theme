@@ -170,7 +170,7 @@
     gap: 12px;
     background: var(--bp-green);
     padding: 8px 16px;
-    transform: translateY(-110%);
+    transform: translateY(calc(-110% - var(--header-height, 0px)));
     transition: transform 0.2s ease;
   }
   .bp-sticky-bar.bp-sticky-visible {
