@@ -746,6 +746,7 @@
           (function () {
             var bar = document.getElementById('belle-sticky-bar-{{ section.id }}');
             if (!bar) return;
+            document.body.appendChild(bar);
             var btn = bar.querySelector('.belle-sticky-btn');
             var sync = function () {
               var show = window.scrollY > 0;
