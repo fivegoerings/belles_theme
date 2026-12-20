@@ -56,6 +56,8 @@
         "feature_79BCn4"
       ],
       "settings": {
+        "show_sticky_bar": true,
+        "hide_primary_cta": true,
         "address": "Kansas City, MO 64155",
         "phone": "816-938-7622",
         "badge_text": "",
@@ -202,7 +204,7 @@
         "intro": "I meet customers by appointment at convenient public locations across the Kansas City Northland, including:",
         "footer_note": "Choose the location that works best for you when you book. Additional meeting locations may be available in the appointment calendar.",
         "disclaimer": "These are appointment-only meeting locations, not storefronts.",
-        "cta_text": "Book at One of These QuikTrips",
+        "cta_text": "",
         "cta_url": "https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=locations&utm_content=homepage_locations"
       }
     },
@@ -265,7 +267,7 @@
         "headline_line2": "Strings Are Right for You.",
         "body": "Factory strings are designed to ship, not to match your game. Whether you're a junior in high school, an adult returner, or a parent buying a racquet for your child, I can help you choose the right string and tension from the start.",
         "cta_text": "Book a New Racquet Setup",
-        "cta_url": "https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=new_racquet_setup&utm_content=homepage_nrs",
+        "cta_url": "",
         "cta_calendly": true
       }
     },
@@ -320,7 +322,7 @@
       "settings": {
         "cta_heading": "The Same Setup, Next Time",
         "cta_description": "Book online, drop off at a Northland QuikTrip, and most racquets are ready in 2–3 days. Your string and tension notes are saved for next time.",
-        "schedule_button_text": "Book Racquet Stringing",
+        "schedule_button_text": "",
         "schedule_link": "https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_mid"
       }
     },
@@ -420,7 +422,7 @@
       "settings": {
         "cta_heading": "Book a Northland Drop-Off",
         "cta_description": "Choose a Northland QuikTrip location and time. Strings are included, no deposit is required, and you pay after the racquet is done.",
-        "schedule_button_text": "Book Racquet Stringing",
+        "schedule_button_text": "",
         "schedule_link": "https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_bottom"
       }
     },

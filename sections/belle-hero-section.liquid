@@ -689,6 +689,7 @@
         from 2026-09-16, after a site review flagged that three same-size
         buttons dilute the main booking action.
       {%- endcomment -%}
+      {%- unless section.settings.hide_primary_cta -%}
       <div class="belle-cta-group-v2">
         <a
           href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_hero"
@@ -702,6 +703,62 @@
           {{ section.settings.cta_primary_text }}
         </a>
       </div>
+      {%- endunless -%}
+
+      {%- if section.settings.show_sticky_bar -%}
+        <div class="belle-sticky-bar" id="belle-sticky-bar-{{ section.id }}" aria-hidden="true">
+          <span class="belle-sticky-text">$30&ndash;$40 total &middot; ready in 2&ndash;3 days</span>
+          <a class="belle-sticky-btn" href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_sticky" data-cal-modal="true" data-cal-url="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_sticky" tabindex="-1">Book Racquet Stringing</a>
+        </div>
+        <style>
+          .belle-sticky-bar {
+            position: fixed;
+            top: var(--header-height, 0px);
+            left: 0;
+            right: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #1a3c2a;
+            padding: 8px 16px;
+            transform: translateY(-110%);
+            transition: transform 0.2s ease;
+          }
+          .belle-sticky-bar.belle-sticky-visible { transform: translateY(0); }
+          .belle-sticky-text { color: #ffffff; font-size: 14px; font-weight: 600; line-height: 1.3; }
+          .belle-sticky-btn {
+            background: #c8a951;
+            color: #0f2e1a;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 1px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+          }
+          .belle-sticky-btn:hover { opacity: 0.88; color: #0f2e1a; }
+        </style>
+        <script>
+          (function () {
+            var bar = document.getElementById('belle-sticky-bar-{{ section.id }}');
+            if (!bar) return;
+            var btn = bar.querySelector('.belle-sticky-btn');
+            var sync = function () {
+              var show = window.scrollY > 0;
+              bar.classList.toggle('belle-sticky-visible', show);
+              bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+              btn.tabIndex = show ? 0 : -1;
+            };
+            document.addEventListener('scroll', sync, { passive: true });
+            window.addEventListener('resize', sync);
+            sync();
+          })();
+        </script>
+      {%- endif -%}
 
       {%- comment -%}
         One-line reassurance directly under the booking buttons, at the point
@@ -925,6 +982,19 @@
       "id": "trust_3",
       "label": "Trust Item 3",
       "default": "USRSA Member"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_primary_cta",
+      "label": "Hide the hero Book button",
+      "info": "Turn on when the sticky bar is the page's booking CTA.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_bar",
+      "label": "Show the sticky Book bar on scroll",
+      "default": false
     }
   ],
   "blocks": [
