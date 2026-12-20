@@ -544,11 +544,10 @@
               var wrap = document.getElementById('shopify-section-{{ section.id }}');
               if (!wrap) return;
               var bar = wrap.querySelector('.bp-sticky-bar');
-              var gold = wrap.querySelector('.bp-price-card');
-              if (!bar || !gold) return;
+              if (!bar) return;
               var btn = bar.querySelector('.bp-sticky-btn');
               var sync = function () {
-                var show = gold.getBoundingClientRect().bottom < 0;
+                var show = window.scrollY > 0;
                 bar.classList.toggle('bp-sticky-visible', show);
                 bar.setAttribute('aria-hidden', show ? 'false' : 'true');
                 btn.tabIndex = show ? 0 : -1;
