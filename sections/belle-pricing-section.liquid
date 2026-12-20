@@ -157,6 +157,48 @@
     color: #0f2e1a;
   }
 
+  /* Sticky Book bar — appears once the hero CTA scrolls out of view (pricing page only) */
+  .bp-sticky-bar {
+    position: fixed;
+    top: var(--header-height, 0px);
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bp-green);
+    padding: 8px 16px;
+    transform: translateY(-110%);
+    transition: transform 0.2s ease;
+  }
+  .bp-sticky-bar.bp-sticky-visible {
+    transform: translateY(0);
+  }
+  .bp-sticky-text {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .bp-sticky-btn {
+    background: var(--bp-gold);
+    color: #0f2e1a;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bp-sticky-btn:hover {
+    opacity: 0.88;
+    color: #0f2e1a;
+  }
+
   /* Northland tagline — below card, smaller */
   .bp-hero-tagline {
     font-size: 13px;
@@ -489,6 +531,32 @@
         >
           Book Racquet Stringing
         </a>
+
+        {%- if section.settings.show_sticky_bar -%}
+          <div class="bp-sticky-bar" id="bp-sticky-bar-{{ section.id }}" aria-hidden="true">
+            <span class="bp-sticky-text">$30&ndash;$40 total &middot; ready in 2&ndash;3 days</span>
+            <a class="bp-sticky-btn" href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=pricing_sticky" tabindex="-1">Book Racquet Stringing</a>
+          </div>
+          <script>
+            (function () {
+              var wrap = document.getElementById('shopify-section-{{ section.id }}');
+              if (!wrap) return;
+              var bar = wrap.querySelector('.bp-sticky-bar');
+              var gold = wrap.querySelector('.bp-cta-gold');
+              if (!bar || !gold) return;
+              var btn = bar.querySelector('.bp-sticky-btn');
+              var sync = function () {
+                var show = gold.getBoundingClientRect().bottom < 0;
+                bar.classList.toggle('bp-sticky-visible', show);
+                bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+                btn.tabIndex = show ? 0 : -1;
+              };
+              document.addEventListener('scroll', sync, { passive: true });
+              window.addEventListener('resize', sync);
+              sync();
+            })();
+          </script>
+        {%- endif -%}
       </div>
 
       <p class="bp-hero-tagline">
@@ -633,6 +701,13 @@
       "label": "Booking link tracking tag (utm_content)",
       "info": "Identifies bookings from the gold Book button in GA4 (booking_source). Keep pricing_top on the pricing page; use city_<name>_pricing on city pages.",
       "default": "pricing_top"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_bar",
+      "label": "Show the sticky Book bar on scroll",
+      "info": "Turn on only for the dedicated pricing page. Leave off on city pages.",
+      "default": false
     }
   ],
   "presets": [
