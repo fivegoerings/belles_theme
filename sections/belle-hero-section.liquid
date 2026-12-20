@@ -748,8 +748,11 @@
             if (!bar) return;
             document.body.appendChild(bar);
             var btn = bar.querySelector('.belle-sticky-btn');
+            var initialY = window.scrollY;
+            var engaged = initialY <= 10;
             var sync = function () {
-              var show = window.scrollY > 0;
+              if (!engaged && window.scrollY > initialY + 5) engaged = true;
+              var show = engaged && window.scrollY > 10;
               bar.classList.toggle('belle-sticky-visible', show);
               bar.setAttribute('aria-hidden', show ? 'false' : 'true');
               btn.tabIndex = show ? 0 : -1;

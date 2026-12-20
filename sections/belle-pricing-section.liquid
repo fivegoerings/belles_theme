@@ -546,8 +546,11 @@
               var bar = wrap.querySelector('.bp-sticky-bar');
               if (!bar) return;
               var btn = bar.querySelector('.bp-sticky-btn');
+              var initialY = window.scrollY;
+              var engaged = initialY <= 10;
               var sync = function () {
-                var show = window.scrollY > 0;
+                if (!engaged && window.scrollY > initialY + 5) engaged = true;
+                var show = engaged && window.scrollY > 10;
                 bar.classList.toggle('bp-sticky-visible', show);
                 bar.setAttribute('aria-hidden', show ? 'false' : 'true');
                 btn.tabIndex = show ? 0 : -1;
