@@ -707,7 +707,7 @@
 
       {%- if section.settings.show_sticky_bar -%}
         <div class="belle-sticky-bar" id="belle-sticky-bar-{{ section.id }}" aria-hidden="true">
-          <span class="belle-sticky-text">$30&ndash;$40 total &middot; ready in 2&ndash;3 days</span>
+          <span class="belle-sticky-text"><a href="tel:{{ section.settings.phone | remove: '-' | remove: '(' | remove: ')' | remove: ' ' }}" tabindex="-1">{{ section.settings.phone }}</a> &middot; ready in 2&ndash;3 days</span>
           <a class="belle-sticky-btn" href="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_sticky" data-cal-modal="true" data-cal-url="https://cal.com/bellesperformancetennis/racquet-service?utm_source=bellesperformancetennis&utm_medium=cta_button&utm_campaign=racquet_stringing&utm_content=homepage_sticky" tabindex="-1">Book Racquet Stringing</a>
         </div>
         <style>
@@ -734,6 +734,7 @@
             .belle-sticky-bar { max-width: 120rem; margin: 0 auto; border-radius: 0 0 8px 8px; }
           }
           .belle-sticky-text { color: #ffffff; font-size: 14px; font-weight: 600; line-height: 1.3; }
+          .belle-sticky-text a { color: inherit; text-decoration: none; }
           .belle-sticky-btn {
             background: #c8a951;
             color: #0f2e1a;
