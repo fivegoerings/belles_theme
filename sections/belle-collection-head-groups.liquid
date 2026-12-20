@@ -89,7 +89,12 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.8rem;
-    margin: 0.5rem 0 1rem;
+    margin: 0 0 1rem;
+    padding: 0.8rem 0;
+    position: sticky;
+    top: var(--header-height, 0px);
+    z-index: 2;
+    background: rgb(var(--color-background));
   }
   .belle-head-nav-label {
     font-weight: 600;
@@ -110,7 +115,7 @@
   }
   .belle-head-group-title {
     margin: 2.8rem 0 1.2rem;
-    scroll-margin-top: 140px;
+    scroll-margin-top: calc(var(--header-height, 100px) + 64px);
   }
 </style>
 
